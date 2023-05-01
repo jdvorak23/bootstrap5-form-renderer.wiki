@@ -21,7 +21,7 @@ all default wrappers, predefined for Bootstrap 5.
 It is also intended to work as it is, without need of custom *css* or *javascript*. This 
 intention wasn't fulfilled 100% correctly. In two cases, there is lack of necessary classes in 
 Bootstrap 5 - they are replaced by *styles*, but for production they should be defined with 
-**classes**. Also for one feature - responsive input groups - there is need of custom javascript, 
+[css classes](css). Also for one feature - responsive input groups - there is a need of custom javascript, 
 as the needed behaviour is (I think) impossible to reach with *css*.
 
 ### Adjusment and settings
