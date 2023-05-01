@@ -10,12 +10,12 @@ HTML somewhere, or just because you need render a different layout, for example 
 floating labels](https://getbootstrap.com/docs/5.2/forms/floating-labels/), where you need 
 *label* rendered after *input* to work?
 
-Well, Bootstrap5FormRenderer is pre-prepared for every [Bootstrap5's form feature](https://getbootstrap.com/docs/5.2/forms/overview/) 
+Bootstrap5FormRenderer is prepared for every [Bootstrap5's form feature](https://getbootstrap.com/docs/5.2/forms/overview/) 
 like **floating labels**, **input groups**, **validation** and everything around it. It supports two 
 independent and easily setupable **grids** for making custom layouts.
 
 Still, Bootstrap5FormRenderer is based on Nette's [DefaultFormRenderer](https://doc.nette.org/en/forms/rendering#toc-renderer), 
-retains its spirit of how things are made. There is also similar **$wrappers** array, where are 
+retains its spirit of how things are made. There is also similar [**$wrappers**](Wrappers) array, where are 
 all default wrappers, predefined for Bootstrap 5.
 
 It is also intended to work as it is, without need of custom *css* or *javascript*. This 
