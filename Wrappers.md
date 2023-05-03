@@ -85,8 +85,62 @@ There are up to four ways, how **Item** representing **control** could be render
 it is rendered differently as if it is not. Also, if **'floating label'** is on, there are different layouts, if the 
 control supports it.
 
-Also, different controls have different layouts, e.g. button is something completely different from RadioList.
+Biggest difference is in **input group**. Items in it needs one more wrapper, so it is more complex. Basically, if we 
+omit label, description and validation messages, layout would be:
 
+![Input group layout](InputGroupWrappers.jpg)
+![Standard layout](StandardWrappers.jpg)
 
+That means, if a control is in **input group**, its **parent** wrapper is **$wrappers['inputGroup']['container']**, 
+and they are also in other wrapper, **$wrappers['inputGroup']['wrapper']**.
 
+If control is **not** in input group, it has only **parent** and it is one of **$wrappers['container']**.
 
+Also, different controls have different layouts, e.g. button is something completely different from RadioList. There 
+are five classes for rendering different controls. On next lines is described every descendant of [BaseControl](https://api.nette.org/forms/master/Nette/Forms/Controls/BaseControl.html) 
+and its layouts:
+
+### Buttons
+
+These layouts are for all Nette's [Button](https://api.nette.org/forms/master/Nette/Forms/Controls/Button.html)s. 
+Button is simple and specific. It has no validation messages, and also it doesn't have a label. If there are more 
+buttons one-by-one, and they are **not** in input group, they are automatically added to the specific wrapper, 
+**'controls buttons'** to group them. This can be set differently.
+
+![Button layout](ButtonWrappers.jpg)
+
+### Checkbox
+
+These layouts are for Nette's [Checkbox](https://api.nette.org/forms/master/Nette/Forms/Controls/Checkbox.html). 
+
+![Checkbox layout](CheckboxWrappers.jpg)
+
+### SelectBox, TextInput, TextArea
+
+These layouts are for Nette's [SelectBox](https://api.nette.org/forms/master/Nette/Forms/Controls/SelectBox.html) and all
+[TextBase](https://api.nette.org/forms/master/Nette/Forms/Controls/TextBase.html)s - [TextInput](https://api.nette.org/forms/master/Nette/Forms/Controls/TextInput.html) 
+and [TextArea](https://api.nette.org/forms/master/Nette/Forms/Controls/TextArea.html).
+
+These controls supports **floating labels** - they have four different layouts:
+
+**Without** floating label:
+
+![Floating controls without floating label layout](FloatingNoWrappers.jpg)
+
+**With** floating label:
+
+![Floating controls with floating label layout](FloatingYesWrappers.jpg)
+
+### CheckboxList, RadioList
+
+These layouts are for Nette's [CheckboxList](https://api.nette.org/forms/master/Nette/Forms/Controls/CheckboxList.html) and 
+[RadioList](https://api.nette.org/forms/master/Nette/Forms/Controls/RadioList.html).
+
+These controls are specific, as they have items. So, there is **wrapper**, representing whole **control element**, and also other 
+wrappers for single items. Nette's **$container** (which is null by default) property of these classes, originally the 
+**control element**, is **ommited!** by Bootstrap5FormRenderer! Instead of it, there are wrappers in **$wrappers** 
+representing it. It is **'control listInputGroup'** for control in input group, and **'control list'** for rest. Also, 
+every item of list in input group have wrapper **'control listInputGroupItem'**, not in input group have
+**'control listItem'**.
+
+![List controls layout](ListWrappers.jpg)
