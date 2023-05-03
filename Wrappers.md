@@ -6,6 +6,9 @@ Everything is prepared for **Bootstrap 5**. It implements ArrayAccess, you can w
 $renderer->wrappers['x']['y'] = 'div class="my-class"';
 ```
 
+**$wrappers['form']** and **$wrappers['hidden']** are used once per form, so they are only setupable through changing 
+their value. **All other wrappers can be individually set through some option on group or control!**
+
 ## Own Wrappers
 
 That is good for different setup for one form. If you need your own setup for whole project, [and you should have](css), 
@@ -66,17 +69,21 @@ by option **'row'**. Default wrapper is defined in **'group row'**, default wrap
 The second grid is **control level**, started by option **'row'** on any control. Default wrapper is **'controls row'**, 
 default wrapper for every item is **'controls col'**.
 
-**One Item** on the picture is representing **one control**. There is **group level** grid and **Item 2** and **Item 3** are 
-in **control level** grid:
+**One Item** in the picture is representing **one control**. There is **group level** grid on. **Item 2** and **Item 3** are 
+also in **control level** grid:
 
 ![Group and grid structure](GridWrappers.jpg)
 
-There are also two more wrappers in **$wrappers['controls']**. **'inputGroup'** could be defined on controls, grouping 
+There are also two more wrappers in **$wrappers['controls']**. **'controls inputGroup'** could be defined on controls, grouping 
 controls in Bootstrap 5 [input group](https://getbootstrap.com/docs/5.2/forms/input-group/). Buttons, which are not 
-in input group, and are defined one-by-one, are automatically added to the wrapper **'buttons'**. Is's similar 
+in input group, and are defined one-by-one, are automatically added to the wrapper **'controls buttons'**. Is's similar 
 how DefaultFormRenderer does.
 
 ### Control part
+
+There are up to four ways, how **Item** representing **control** could be rendered. If control is in **inputGroup**, 
+it is rendered differently as if it is not. Also, if **'floating label'** is on, there are different layouts, if the 
+control supports them.
 
 
 
