@@ -15,7 +15,7 @@ like **floating labels**, **input groups**, **validation** and everything around
 independent and easily setupable **grids** for making custom layouts.
 
 Still, Bootstrap5FormRenderer is based on Nette's [DefaultFormRenderer](https://doc.nette.org/en/forms/rendering#toc-renderer), 
-retains its spirit of how things are made. There is also similar [**$wrappers**](Wrappers) array, where are 
+retains its spirit of how things are made. There is also similar [**$wrappers**](Wrappers#layout) array, where are 
 all default wrappers, predefined for Bootstrap 5.
 
 It is also intended to work as it is, without need of custom *css* or *javascript*. This 

@@ -63,13 +63,13 @@ rendered in same way as those in **ControlGroup**. **Only difference** is that t
 ### Group and grid Part
 
 There are two independent grid systems. You can use none, one or both. First is **group level** grid. For whole form, 
-you can turn it on by constructor parameter **$rows**=*true*, or you can set it specifically for some **ControlGroup** 
+you can turn it on by constructor parameter **$rows**=**true**, or you can set it specifically for some **ControlGroup** 
 by option **'row'**. Default wrapper is defined in **'group row'**, default wrapper for every item is **'group col'**. 
 
 The second grid is **control level**, started by option **'row'** on any control. Default wrapper is **'controls row'**, 
 default wrapper for every item is **'controls col'**.
 
-**One Item** in the picture is representing **one control**. There is **group level** grid on. **Item 2** and **Item 3** are 
+**One Item** in the picture is representing **one control**. There is **group level** grid in group. **Item 2** and **Item 3** are 
 also in **control level** grid:
 
 ![Group and grid structure](GridWrappers.jpg)
@@ -83,9 +83,9 @@ how DefaultFormRenderer does.
 
 There are up to four ways, how **Item** representing **control** could be rendered. If control is in **inputGroup**, 
 it is rendered differently as if it is not. Also, if **'floating label'** is on, there are different layouts, if the 
-control supports them.
+control supports it.
 
-
+Also, different controls have different layouts, e.g. button is something completely different from RadioList.
 
 
 
