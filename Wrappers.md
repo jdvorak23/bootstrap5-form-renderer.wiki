@@ -81,8 +81,8 @@ how DefaultFormRenderer does.
 
 ### Control part
 
-There are up to four ways, how **Item** representing **control** could be rendered. If control is in **inputGroup**, 
-it is rendered differently as if it is not. Also, if **'floating label'** is on, there are different layouts, if the 
+There are up to four ways, how **item** representing **control** could be rendered. If control is in **input group**, 
+it is rendered differently as if it's not. Also, if **floating label** is on, there are different layouts, if the 
 control supports it.
 
 Biggest difference is in **input group**. Items in it needs one more wrapper, so it is more complex. Basically, if we 
@@ -141,6 +141,13 @@ wrappers for single items. Nette's **$container** (which is null by default) pro
 **control element**, is **ommited!** by Bootstrap5FormRenderer! Instead of it, there are wrappers in **$wrappers** 
 representing it. It is **'control listInputGroup'** for control in input group, and **'control list'** for rest. Also, 
 every item of list in input group have wrapper **'control listInputGroupItem'**, not in input group have
-**'control listItem'**.
+**'control listItem'**:
 
 ![List controls layout](ListWrappers.jpg)
+
+### MultiSelectBox, UploadControl, any own BaseControl
+
+These layouts are for Nette's [MultiSelectBox](https://api.nette.org/forms/master/Nette/Forms/Controls/MultiSelectBox.html) and
+[UploadControl](https://api.nette.org/forms/master/Nette/Forms/Controls/UploadControl.html). It is also used for any own BaseControl:
+
+![Standard controls layout](StandardControlWrappers.jpg)
