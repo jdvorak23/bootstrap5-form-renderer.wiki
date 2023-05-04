@@ -1,5 +1,5 @@
 There is very similar **$wrappers** array like in Nette's [DefaultFormRenderer](https://doc.nette.org/en/forms/rendering#toc-renderer). 
-It is located in class **Jdvorak23\Bootstrap5FormRenderer\Wrappers**. It defines all default wrappers, classes, styles or default text. 
+It is located in class **Jdvorak23\Bootstrap5FormRenderer\Wrappers**. It defines all default wrappers, classes, styles or content. 
 Everything is prepared for **Bootstrap 5**. It implements ArrayAccess, you can work with it as usually:
 
 ```php
@@ -40,5 +40,30 @@ $renderer = new Bootstrap5FormRenderer();
 $renderer->wrappers = new MyWrappers();
 $form->setRenderer($renderer);
 ```
+
+## Meanings and types of values
+
+There are four meanings of values in **$wrappers** array. There are few **content** ones - mainly automatically added 
+affixes to label and description (like in DefaultFormRenderer), and default valid message. There are also three **styles** 
+defined, they are needed to work without own css. How to [get rid of styles described here](css).
+
+Most of the values are used for defining **wrappers** and **classes**. You can easily recognize which is which - 
+**classes always starts with "."** :
+
+```php
+$wrappers['control']['.text'] = 'form-control'; // This is a class
+$wrappers['group']['row'] = 'div class="row"'; // This is a wrapper
+```
+
+Not only wrappers, also all options, which set classes, are always beginning with **"."**
+
+**When you set classes in $wrappers or through some option, you can always also subtract a class, by adding **!** before
+ class**:
+
+```php
+$wrappers['control']['.all'] = 'form-control';
+$wrappers['control']['.text'] = '!form-control form-control-lg'; 
+```
+In this case, control of type text will have class **form-control-lg** only.
 
 
