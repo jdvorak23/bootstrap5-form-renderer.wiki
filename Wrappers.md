@@ -9,9 +9,11 @@ $renderer->wrappers['x']['y'] = 'div class="my-class"';
 **$wrappers['form']** and **$wrappers['hidden']** are used once per form, so they are only setupable through changing 
 their value. **All other wrappers can be individually set through some option on group or control!**
 
+
+
 ## Own Wrappers
 
-That is good for different setup for one form. If you need your own setup for whole project, [and you should have](css), 
+Setting up wrappers like $renderer->wrappers['x']['y']=... is good for different setup for one form. If you need your own setup for whole project, [and you should have](css), 
 just inherit *Wrappers* class, copy-paste **$wrappers** array to overload, and start make your changes to that array directly, 
 or define your own Nette's [Html](https://doc.nette.org/en/utils/html-elements) as a wrapper:
 
@@ -151,3 +153,58 @@ These layouts are for Nette's [MultiSelectBox](https://api.nette.org/forms/maste
 [UploadControl](https://api.nette.org/forms/master/Nette/Forms/Controls/UploadControl.html). It is also used for any own BaseControl:
 
 ![Standard controls layout](StandardControlWrappers.jpg)
+
+### Control label and caption
+
+At first, we should define what is **label** and what is **caption**. You work with Nette's Form:
+```php
+$form->addText($name, $label);
+$form->addCheckbox($name, $caption);
+$form->addTextArea($name, $label);
+$form->addSubmit($name, $caption);
+```
+That looks like sometimes there is caption, sometimes label. But this parameter is **always** propagated by parent 
+constructor call until it reaches [BaseControl](https://api.nette.org/forms/master/Nette/Forms/Controls/BaseControl.html):
+```php
+public function __construct($caption = null)
+{
+    $this->control = Html::el('input', ['type' => null, 'name' => null]);
+    $this->label = Html::el('label');
+    $this->caption = $caption;
+    ...
+```
+This means, no matters if it is named $caption or $label, this parameter **in both cases means caption. Label is always 
+generated this way:**
+```php
+$this->label = Html::el('label');
+```
+Real **label** will be then **container** (wrapper) for anything in **caption**.
+
+If you set this ($label or $caption) parameter to **null** or **false**, DefaultFormRenderer will always render empty label tag. 
+It is because you set **caption** to **null** or **false**, not label itself.
+
+**Bootstrap5FormRenderer** works differently. If you set this ($label or $caption) parameter to **null** or **false**, 
+the whole label will be omitted.
+
+There is also option on control processed by Bootstrap5FormRenderer - **label**. If you set it, everything change - 
+($label or $caption) parameter will be omitted, and the value provided to **option label** on control (only [HtmlStringable](https://api.nette.org/utils/master/Nette/HtmlStringable.html) allowed) 
+will be used as **label**.
+
+### Description
+
+Description could be defined as [HtmlStringable](https://api.nette.org/utils/master/Nette/HtmlStringable.html), in that 
+case is this own content generated only. If you set is as **text**, the layout will be (again different for input group yes/no):
+
+![Description layout](DescriptionWrappers.jpg)
+
+**$wrappers['description']['container']** is set to **null** by default, this one is just prepared for some specific needs.
+
+### Feedback
+
+Layout of feedback (if fully generated) contains valid messages and error messages. There are three different sets of 
+wrappers used. First, if a control is in input group:
+![Feedback layout](FeedbackIGWrappers.jpg)
+If not in input group and control have floating label:
+![Feedback layout](FeedbackFloatingWrappers.jpg)
+And for rest scenarios:
+![Feedback layout](FeedbackWrappers.jpg)

@@ -25,7 +25,7 @@ Validation
 Production
 ---------
 
-- [css adjusment](css)
+- [css adjustment](css)
 
 Tutorials
 ---------
