@@ -203,8 +203,13 @@ case is this own content generated only. If you set is as **text**, the layout w
 
 Layout of feedback (if fully generated) contains valid messages and error messages. There are three different sets of 
 wrappers used. First, if a control is in input group:
+
 ![Feedback layout](FeedbackIGWrappers.jpg)
+
 If not in input group and control have floating label:
+
 ![Feedback layout](FeedbackFloatingWrappers.jpg)
+
 And for rest scenarios:
+
 ![Feedback layout](FeedbackWrappers.jpg)
