@@ -82,4 +82,14 @@ $control->setOption('.control', '!myclass !mt-3 mb-2')
 ```
 Lines are in same order as classes are processed. Final class would be 'is-invalid form-control-lg mb-2'
 
+### Types of values
 
+**Wrappers** values in $wrappers array:
+
+| type                                                 |                                                                                                                               |
+|------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| null                                                 | This wrapper will not be created. Its children will be attached to its parent.                                                |
+| string                                               | String will be used to create wrapper - [Html:el](https://api.nette.org/utils/master/Nette/Utils/Html.html#method_el)(string) |
+| [Html](https://doc.nette.org/en/utils/html-elements) | You can provide Nette's Html                                                                                                  |
+
+**Class** could be only **string** with classes, as described above. Any other will be omitted.
