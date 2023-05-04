@@ -7,7 +7,7 @@ $renderer->wrappers['x']['y'] = 'div class="my-class"';
 ```
 
 **$wrappers['form']** and **$wrappers['hidden']** are used once per form, so they are only setupable through changing 
-their value. **All other wrappers can be individually set through some option on group or control!**
+their value. **All other wrappers and classes can be individually set through some option on group or control!**
 
 
 
@@ -51,8 +51,8 @@ Most of the values are used for defining **wrappers** and **classes**. You can e
 **classes always starts with "."** :
 
 ```php
-$wrappers['control']['.text'] = 'form-control'; // This is a class
-$wrappers['group']['row'] = 'div class="row"'; // This is a wrapper
+$wrappers['control']['.text'] = 'form-control my-class1 my-class2'; // This is a class
+$wrappers['group']['row'] = 'div class="row mb-2"'; // This is a wrapper
 ```
 
 Not only wrappers, also all options, which set classes, always begin with **"."**
@@ -64,8 +64,22 @@ Not only wrappers, also all options, which set classes, always begin with **"."*
 $wrappers['control']['.all'] = 'form-control';
 $wrappers['control']['.text'] = '!form-control form-control-lg'; 
 ```
-In this case, control of type text will have class **form-control-lg** only. More useful on options.
-
-
+In this case, control of type text will have class **form-control-lg** only. More useful on options. Classes 
+are appended from less specific to more specific, at first from wrappers and then from options. Previous example with 
+switched classes would work differently:
+```php
+$wrappers['control']['.all'] = '!form-control form-control-lg';
+$wrappers['control']['.text'] = 'form-control'; 
+```
+final class would be **'form-control form-control-lg'**, because first is appended less specific class for all controls, 
+then for specific type="text" control. For example, control with error on it and use of **option**:
+```php
+$wrappers['control']['.all'] = 'form-control';
+$wrappers['control']['.text'] = '!form-control form-control-sm';
+$wrappers['error']['.control'] = 'is-invalid my-class !form-control-sm form-control-lg mt-3';  
+//...
+$control->setOption('.control', '!myclass !mt-3 mb-2')
+```
+Lines are in same order as classes are processed. Final class would be 'is-invalid form-control-lg mb-2'
 
 
