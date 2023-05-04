@@ -10,7 +10,7 @@ Errors are errors on whole form, e.g. something added like this:
 ```php
 $form->addError("Some error in whole form");
 ```
-All hidden fields are rendered at the end of the form,as usually.
+All hidden fields are rendered at the end of the form, as usually:
 
 ![Top wrappers structure](TopWrappers.jpg)
 
