@@ -1,12 +1,15 @@
 
+## Supported options
 There are five **options** on **ControlGroup** defined by DefaultFormRenderer. **Bootstrap5FormRenderer** process them too:
 
 
 | name            | value          | comment                                                                                                                         |
 |-----------------|----------------|---------------------------------------------------------------------------------------------------------------------------------|
-| **label**       | text           | It is ordinary created when creating ControlGroup, by parameter $label. Will be inserted to $wrappers['group']['label'] wrapper |
+| **label**       |                |                                                                                                                                 |
+|                 | text           | It is ordinary created when creating ControlGroup, by parameter $label. Will be inserted to $wrappers['group']['label'] wrapper |
 |                 | HtmlStringable | Used instead of label. **Will not** have $wrappers['group']['label'] wrapper as in DefaultFormRenderer!                         |
-| **visual**      | true           | Default, vill be rendered normally                                                                                              |
+| **visual**      |                |                                                                                                                                 |
+|                 | true           | Default, will be rendered normally                                                                                              |
 |                 | false          | Controls in this group will be rendered as not being in ControlGroup                                                            |
 | **container**   |                | Container for controls in ControlGroup                                                                                          |
 |                 | true, null     | Default wrapper from $wrappers['group']['container'] will be get (ordinary fieldset tag)                                        |
