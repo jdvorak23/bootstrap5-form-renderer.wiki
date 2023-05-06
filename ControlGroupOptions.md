@@ -15,8 +15,8 @@ There are five **options** on **ControlGroup** defined by DefaultFormRenderer. *
 | **container**   |                | Container for controls in ControlGroup                                                                                          |
 |                 | true, null     | Default wrapper from $wrappers['group']['container'] will be used (ordinary fieldset tag)                                       |
 |                 | false          | This wrapper won't be generated                                                                                                 |
-|                 | Html           | Provided will be used                                                                                                           |
-|                 | string         | Html::el($string) will be used                                                                                                  |
+|                 | Html           | Provided Html will be used as a wrapper                                                                                         |
+|                 | string         | Html::el($value) will be used as a wrapper                                                                                                    |
 | **description** |                |                                                                                                                                 |
 |                 | null, false    | By default, no description is set                                                                                               |
 |                 | text           | Will be inserted to $wrappers['group']['description'] wrapper                                                                   |
@@ -29,17 +29,50 @@ There are five **options** on **ControlGroup** defined by DefaultFormRenderer. *
 
 
 
-| name                     | value | comment                                                    |
-|--------------------------|-------|------------------------------------------------------------|
-| **floatingLabels**       |       | Could be redefined on each control individually            |
-|                          | null  | Default. Constructor parameter used for controls           |                                                
-|                          | true  | Set floating labels for all controls in group              |
-|                          | false | Set no floating labels for all controls in group           |
-| **inputGroupSingleMode** |       | Set specifically input group                               |
-|                          | null  | Default. Constructor parameter used for controls           |
-|                          | true  | By this, input group starts on every control automatically |
-|                          | false | Normal input group mode                                    |
-|                          |       |                                                            |
-|                          |       |                                                            |
-|                          |       |                                                            |
-|                          |       |                                                            |
+| name                     | value       | comment                                                                             |
+|--------------------------|-------------|-------------------------------------------------------------------------------------|
+| **floatingLabels**       |             | Could be redefined on each control individually                                     |
+|                          | null        | Default. Constructor parameter used for controls                                    |                                                
+|                          | true        | Set floating labels for all controls in group                                       |
+|                          | false       | Set off floating labels for all controls in group                                   |
+| **inputGroupSingleMode** |             | Set specifically input group:                                                       |
+|                          | null        | Default. Constructor parameter used for controls                                    |
+|                          | true        | By this, input group starts on every control automatically                          |
+|                          | false       | Normal input group mode                                                             |
+| **.label**               |             |                                                                                     |
+|                          | string      | Css classes added to **labelContainer** wrapper                                     |
+| **labelContainer**       |             | Label container. Generated only if **label** is text                                |
+|                          | null, true  | Default from $wrappers['group']['label']                                            |
+|                          | false       | This wrapper won't be generated                                                     |
+|                          | Html        | Provided Html will be used as a wrapper                                             |
+|                          | string      | Html::el($value) will be used as a wrapper                                          |
+| **.container**           |             |                                                                                     |
+|                          | string      | Css classes added to **container** wrapper                                          |
+| **row**                  |             | Sets group-level grid                                                               |
+|                          | null        | Default value from constructor parameter $rows will be used                         |
+|                          | true        | Grid will be on, default wrapper from $wrappers['group']['row'] will be used        |
+|                          | false       | Grid will be off. Group-level grid will not be generated i any way                  |
+|                          | Html        | Grid will be on, provided Html will be used as a wrapper                            |
+|                          | string      | Grid will be on, Html::el($value) will be used as a wrapper                         |
+| **.row**                 |             |                                                                                     |
+|                          | string      | Css classes added to **row** wrapper, if any                                        |
+| **col**                  |             | Sets default column for group-level grid. Can be changed on every item individually |
+|                          | null, true  | Default wrapper from $wrappers['group']['col] will be used                          |
+|                          | false       | Default wrapper will be no wrapper                                                  |
+|                          | Html        | Provided Html will be used as a wrapper                                             |
+|                          | string      | Html::el($value) will be used as a wrapper                                          |
+| **.col**                 |             |                                                                                     |
+|                          | string      | Css classes added to **col** wrapper, if any                                        |
+| **.description**         |             |                                                                                     |
+|                          | string      | Css classes added to **descriptionContainer** wrapper                               |
+| **descriptionContainer** |             | Description container. Generated only if **description** is text                    |
+|                          | null, true  | Default from $wrappers['group']['description']                                      |
+|                          | false       | This wrapper won't be generated                                                     |
+|                          | Html        | Provided Html will be used as a wrapper                                             |
+|                          | string      | Html::el($value) will be used as a wrapper                                          |
+| **pseudoBefore**         |             | Pseudo group-like element inserted before                                           |
+|                          | HtmlFactory |                                                                                     |
+| **pseudoAfter**          |             | Pseudo group-like element inserted after                                            |
+|                          | HtmlFactory |                                                                                     |
+|                          |             |                                                                                     |
+|                          |             |                                                                                     |
