@@ -33,7 +33,7 @@ There are five levels of how everything could be set:
 - 5 settings in constructor, changing behaviour for whole form
 - [**$wrappers** array](Wrappers), where default wrappers can be adjusted. It has much more values against *DefaultFormRenderer*
 - There are already some **options** processed by *DefaultFormRenderer*. **Bootstrap5FormRenderer** preserves most of them and process:
-  - 16 new **options** on *ControlGroup*
+  - 13 new **options** on *ControlGroup*, supports all 5 previously defined by DefaultFormRenderer 
   - 44 new **options** on *Control*
   
   None of them need to be remembered, there are builders for both components

@@ -1,3 +1,4 @@
+# ControlGroup options
 
 ## Supported options
 There are five **options** on **ControlGroup** defined by DefaultFormRenderer. **Bootstrap5FormRenderer** process them too:
@@ -40,14 +41,14 @@ There are five **options** on **ControlGroup** defined by DefaultFormRenderer. *
 |                          | true        | By this, input group starts on every control automatically                          |
 |                          | false       | Normal input group mode                                                             |
 | **.label**               |             |                                                                                     |
-|                          | string      | Css classes added to **labelContainer** wrapper                                     |
+|                          | string      | Css classes added to **labelContainer** wrapper, if any                             |
 | **labelContainer**       |             | Label container. Generated only if **label** is text                                |
 |                          | null, true  | Default from $wrappers['group']['label']                                            |
 |                          | false       | This wrapper won't be generated                                                     |
 |                          | Html        | Provided Html will be used as a wrapper                                             |
 |                          | string      | Html::el($value) will be used as a wrapper                                          |
 | **.container**           |             |                                                                                     |
-|                          | string      | Css classes added to **container** wrapper                                          |
+|                          | string      | Css classes added to **container** wrapper, if any                                  |
 | **row**                  |             | Sets group-level grid                                                               |
 |                          | null        | Default value from constructor parameter $rows will be used                         |
 |                          | true        | Grid will be on, default wrapper from $wrappers['group']['row'] will be used        |
@@ -59,8 +60,8 @@ There are five **options** on **ControlGroup** defined by DefaultFormRenderer. *
 | **col**                  |             | Sets default column for group-level grid. Can be changed on every item individually |
 |                          | null, true  | Default wrapper from $wrappers['group']['col] will be used                          |
 |                          | false       | Default wrapper will be no wrapper                                                  |
-|                          | Html        | Provided Html will be used as a wrapper                                             |
-|                          | string      | Html::el($value) will be used as a wrapper                                          |
+|                          | Html        | Provided Html will be used as a default wrapper                                     |
+|                          | string      | Html::el($value) will be used as a default wrapper                                  |
 | **.col**                 |             |                                                                                     |
 |                          | string      | Css classes added to **col** wrapper, if any                                        |
 | **.description**         |             |                                                                                     |
@@ -73,6 +74,4 @@ There are five **options** on **ControlGroup** defined by DefaultFormRenderer. *
 | **pseudoBefore**         |             | Pseudo group-like element inserted before                                           |
 |                          | HtmlFactory |                                                                                     |
 | **pseudoAfter**          |             | Pseudo group-like element inserted after                                            |
-|                          | HtmlFactory |                                                                                     |
-|                          |             |                                                                                     |
-|                          |             |                                                                                     |
+|                          | HtmlFactory |                                                                                     | 
