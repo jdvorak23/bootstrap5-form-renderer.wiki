@@ -39,6 +39,6 @@ There are five levels of how everything could be set:
   None of them need to be remembered, there are builders for both components
 - You can use your **predefined options** and different instance of **wrappers** for some controls to automate some repetitive scenarios
 - You can define your own layout to be rendered, if not satisfied with predefined ones, for whole form or for some specific controls. 
-It's as easy as only changing order of ~5 lines of code in inherited class.
+It could be as easy as only changing order of ~5 lines of code in inherited class.
 
 

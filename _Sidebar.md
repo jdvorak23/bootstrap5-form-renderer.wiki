@@ -29,7 +29,8 @@ Validation
 Production
 ---------
 
-- [css adjustment](css)
+- [Css adjustment](css)
+- [Translations](Translations)
 
 Tutorials
 ---------

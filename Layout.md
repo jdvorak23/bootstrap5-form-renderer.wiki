@@ -143,7 +143,7 @@ It is because you set **caption** to **null** or **false**, not label itself.
 the whole label will be omitted.
 
 There is also option on control processed by Bootstrap5FormRenderer - **label**. If you set it, everything change -
-($label or $caption) parameter will be omitted, and the value provided to **option label** on control (only [HtmlStringable](https://api.nette.org/utils/master/Nette/HtmlStringable.html) allowed)
+($label or $caption) parameter will be omitted, and the value provided to **option label** on control (only [HtmlStringable](https://doc.nette.org/en/utils/html-elements#toc-htmlstringable) allowed)
 will be used as **label**.
 
 ## Description
@@ -157,7 +157,7 @@ case is this own content generated only. If you set is as **text**, the layout w
 
 ## Feedback
 
-Layout of feedback (if fully generated) contains valid messages and error messages. There are three different sets of
+Layout of feedback (if fully generated) contains valid message and error messages. There are three different sets of
 wrappers used. First, if a control is in input group:
 
 ![Feedback layout](FeedbackIGWrappers.jpg)

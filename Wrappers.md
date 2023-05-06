@@ -13,7 +13,7 @@ their value. **All other wrappers and classes can be individually set through so
 
 ## Own Wrappers
 
-Setting up wrappers like $renderer->wrappers['x']['y']=... is good for different setup for one form. If you need your own setup for whole project, [and you should have](css), 
+Setting up wrappers like $renderer->wrappers['x']['y']=... is good for different setup for one form. If you need your own setup for whole project, 
 just inherit *Wrappers* class, copy-paste **$wrappers** array to overload, and start make your changes to that array directly, 
 or define your own Nette's [Html](https://doc.nette.org/en/utils/html-elements) as a wrapper:
 
