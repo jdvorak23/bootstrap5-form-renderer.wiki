@@ -1,4 +1,3 @@
-# ControlGroup options
 
 ## Supported options
 There are five **options** on **ControlGroup** defined by DefaultFormRenderer. **Bootstrap5FormRenderer** process them too:

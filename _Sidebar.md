@@ -20,7 +20,7 @@ Reference
    - [Description](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#description)
    - [Feedback](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback)
 - [Options](Options)
-   - on [ControlGroup](ControlGroupOptions)
+   - on [ControlGroup](ControlGroup Options)
    - on *Control*
 
 Validation
