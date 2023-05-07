@@ -1,7 +1,15 @@
 
-## Supported options
+## Supported original options
 There are five **options** on **ControlGroup** defined by DefaultFormRenderer. **Bootstrap5FormRenderer** process them too:
 
+### label
+
+| value          | comment                                                                                                                         |
+|----------------|---------------------------------------------------------------------------------------------------------------------------------|
+|                |                                                                                                                                 |
+| null, false    | Label will not be generated                                                                                                     |
+| text           | It is ordinary created when creating ControlGroup, by parameter $label. Will be inserted to $wrappers['group']['label'] wrapper |
+| HtmlStringable | Used instead of label. **Will not** have $wrappers['group']['label'] wrapper as in DefaultFormRenderer!                         |
 
 | name            | value          | comment                                                                                                                         |
 |-----------------|----------------|---------------------------------------------------------------------------------------------------------------------------------|
