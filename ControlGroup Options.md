@@ -46,7 +46,7 @@ Description for ControlGroup
 
 
 ## New options
-
+New options processed by **Bootstrap5FormRenderer**
 ### floatingLabels
 Define **floatingLabels** for given ControlGroup. Can be redefined on each control individually
 
