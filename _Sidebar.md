@@ -21,7 +21,7 @@ Reference
    - [Feedback](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback)
 - [Options](Options)
    - on [ControlGroup](ControlGroup%20Options)
-   - on *Control*
+   - on [Control](Control%20Options)
 
 Validation
 ---------

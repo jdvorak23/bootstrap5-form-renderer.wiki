@@ -34,7 +34,7 @@ Description for ControlGroup
 | value            | comment                                                                           |
 |------------------|-----------------------------------------------------------------------------------|
 | `null`, `false`  | By default, no description is set                                                 |
-| `text `          | Will be inserted to $wrappers['group']['description'] wrapper                     |
+| `string`         | Will be inserted to $wrappers['group']['description'] wrapper                     |
 | `HtmlStringable` | Used instead of description. Won't have $wrappers['group']['description'] wrapper |
 
 ### embedNext
