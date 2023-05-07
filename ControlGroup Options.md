@@ -8,7 +8,7 @@ Label for ControlGroup
 | value          | comment                                                                                                                         |
 |----------------|---------------------------------------------------------------------------------------------------------------------------------|
 | null, false    | Label will not be generated                                                                                                     |
-| text           | It is ordinary created when creating ControlGroup, by parameter $label. Will be inserted to $wrappers['group']['label'] wrapper |
+| string         | It is ordinary created when creating ControlGroup, by parameter $label. Will be inserted to $wrappers['group']['label'] wrapper |
 | HtmlStringable | Used instead of label. **Will not** have $wrappers['group']['label'] wrapper as in DefaultFormRenderer!                         |
 
 ### visual
@@ -17,6 +17,31 @@ Label for ControlGroup
 |----------------|---------------------------------------------------------------------------------------------------------------------------------|
 | true           | Default, will be rendered normally                                                                                              |
 | false          | Controls in this group will be rendered as not being in ControlGroup                                                            |
+
+### container
+Container for controls in ControlGroup
+
+| value          | comment                                                                                                                         |
+|----------------|---------------------------------------------------------------------------------------------------------------------------------|
+| null, false    | Label will not be generated                                                                                                     |
+| text           | It is ordinary created when creating ControlGroup, by parameter $label. Will be inserted to $wrappers['group']['label'] wrapper |
+| HtmlStringable | Used instead of label. **Will not** have $wrappers['group']['label'] wrapper as in DefaultFormRenderer!                         |
+
+### description
+Description for ControlGroup
+
+| value          | comment                                                                                                                         |
+|----------------|---------------------------------------------------------------------------------------------------------------------------------|
+| null, false    | By default, no description is set                                                                                               |
+| text           | Will be inserted to $wrappers['group']['description'] wrapper                                                                   |
+| HtmlStringable | Used instead of description. Won't have $wrappers['group']['description'] wrapper                                               |
+
+### embedNext
+
+| value          | comment                                                                                                                         |
+|----------------|---------------------------------------------------------------------------------------------------------------------------------|
+| false          | Default. Next group rendered normally                                                                                           |
+| true           | Next ControlGroup is rendered at the end of this ControlGroup's container wrapper - $wrappers['group']['container']             |
 
 | name            | value          | comment                                                                                                                         |
 |-----------------|----------------|---------------------------------------------------------------------------------------------------------------------------------|
