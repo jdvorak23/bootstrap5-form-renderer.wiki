@@ -55,7 +55,7 @@ $wrappers['control']['.text'] = 'form-control my-class1 my-class2'; // This is a
 $wrappers['group']['row'] = 'div class="row mb-2"'; // This is a wrapper
 ```
 
-Not only wrappers, also all options, which set classes, always begin with **"."**
+Not only wrappers, also all options, which set classes, always begin with `.`
 
 **When you set classes in $wrappers or through some option, you can always also subtract a class, by adding **!** before
  class**:

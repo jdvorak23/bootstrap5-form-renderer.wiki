@@ -16,7 +16,7 @@ Are those options, which only set some feature on / off
 
 ### wrapper
 
-If you set wrapper, option can have ordinarily these values:
+If you set wrapper, option can have ordinarily these types:
 
 | value                                                  | comment                                                                                                                              |
 |--------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
