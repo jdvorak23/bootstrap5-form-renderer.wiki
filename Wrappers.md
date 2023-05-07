@@ -88,8 +88,8 @@ Lines are in same order as classes are processed. Final class would be 'is-inval
 
 | type                                                   |                                                                                                                               |
 |--------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
-| null                                                   | This wrapper will not be created. Its children will be attached to its parent.                                                |
-| string                                                 | String will be used to create wrapper - [Html:el](https://api.nette.org/utils/master/Nette/Utils/Html.html#method_el)($value) |
+| `null`                                                 | This wrapper will not be created. Its children will be attached to its parent.                                                |
+| `string`                                               | String will be used to create wrapper - [Html:el](https://api.nette.org/utils/master/Nette/Utils/Html.html#method_el)($value) |
 | [`Html`](https://doc.nette.org/en/utils/html-elements) | You can provide Nette's Html                                                                                                  |
 
 **Class** could be only **string** with classes, as described above. Any other will be omitted.
