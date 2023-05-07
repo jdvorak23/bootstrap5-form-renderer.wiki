@@ -217,3 +217,130 @@ This option defines wrapper, which is container for single item of RadioList, Ch
 | value    | comment                                       |
 |----------|-----------------------------------------------|
 | `string` | Css classes added to **item** wrapper, if any |
+
+### label
+
+Use to set own label for control. Only [HtmlStringable](https://doc.nette.org/en/utils/html-elements#toc-htmlstringable) 
+supported, any other value type will be omitted. If properly set, $label or $caption parameter of control will be omitted, 
+and this provided label will be used.
+
+| value                                                                               | comment                                   |
+|-------------------------------------------------------------------------------------|-------------------------------------------|
+| [`HtmlStringable`](https://doc.nette.org/en/utils/html-elements#toc-htmlstringable) | Sets own element instead of control label |
+
+### .label
+
+| value  | comment                                                               |
+|--------|-----------------------------------------------------------------------|
+| string | Css classes added to generated **label** wrapper. Not if provided own |
+
+### descriptionItem
+
+Wrapper for **textual** description. Not if description is [`HtmlStringable`](https://doc.nette.org/en/utils/html-elements#toc-htmlstringable)
+
+| value          | comment                                                                                                                                            |
+|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
+| `null`, `true` | Default wrapper is used. If not in input group - `$wrappers['description']['item']`. In input group - `$wrappers['description']['inputGroupItem']` |
+| `false`        | This wrapper won't be generated                                                                                                                    |
+| `Html`         | Provided Html will be used as a wrapper                                                                                                            |
+| `string`       | Html::el($value) will be used as a wrapper                                                                                                         |
+
+### .description
+
+| value    | comment                                                  |
+|----------|----------------------------------------------------------|
+| `string` | Css classes added to **descriptionItem** wrapper, if any |
+
+### descriptionContainer
+
+Wrapper for **descriptionItem**. In default `$wrappers` is `null` (not generated).
+
+| value          | comment                                                      |
+|----------------|--------------------------------------------------------------|
+| `null`, `true` | Default wrapper from `$wrappers['description']['container']` |
+| `false`        | This wrapper won't be generated                              |
+| `Html`         | Provided Html will be used as a wrapper                      |
+| `string`       | Html::el($value) will be used as a wrapper                   |
+
+### .descriptionContainer
+
+| value    | comment                                                       |
+|----------|---------------------------------------------------------------|
+| `string` | Css classes added to **descriptionContainer** wrapper, if any |
+
+### error
+
+Sets wrapper for every error item.
+
+| value          | comment                                                      |
+|----------------|--------------------------------------------------------------|
+| `null`, `true` | Default wrapper is used |
+| `false`        | This wrapper won't be generated                              |
+| `Html`         | Provided Html will be used as a wrapper                      |
+| `string`       | Html::el($value) will be used as a wrapper                   |
+
+### .error
+
+| value    | comment                                              |
+|----------|------------------------------------------------------|
+| `string` | Css classes added to every **error** wrapper, if any |
+
+### errorContainer
+
+Sets wrapper for all error items
+
+| value          | comment                                    |
+|----------------|--------------------------------------------|
+| `null`, `true` | Default wrapper is used                    |
+| `false`        | This wrapper won't be generated            |
+| `Html`         | Provided Html will be used as a wrapper    |
+| `string`       | Html::el($value) will be used as a wrapper |
+
+### .errorContainer
+
+| value    | comment                                                 |
+|----------|---------------------------------------------------------|
+| `string` | Css classes added to **errorContainer** wrapper, if any |
+
+### valid
+
+Sets wrapper for valid feedback message
+
+| value          | comment                                    |
+|----------------|--------------------------------------------|
+| `null`, `true` | Default wrapper is used                    |
+| `false`        | This wrapper won't be generated            |
+| `Html`         | Provided Html will be used as a wrapper    |
+| `string`       | Html::el($value) will be used as a wrapper |
+
+### .valid
+
+| value    | comment                                              |
+|----------|------------------------------------------------------|
+| `string` | Css classes added to every **valid** wrapper, if any |
+
+### validContainer
+
+Sets wrapper for **valid** wrapper
+
+| value          | comment                                    |
+|----------------|--------------------------------------------|
+| `null`, `true` | Default wrapper is used                    |
+| `false`        | This wrapper won't be generated            |
+| `Html`         | Provided Html will be used as a wrapper    |
+| `string`       | Html::el($value) will be used as a wrapper |
+
+### .validContainer
+
+| value    | comment                                                 |
+|----------|---------------------------------------------------------|
+| `string` | Css classes added to **validContainer** wrapper, if any |
+
+### feedback
+
+Sets valid feedback message for control.
+
+| value    | comment                |
+|----------|------------------------|
+| `string` | Valid feedback message |
+
