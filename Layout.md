@@ -50,12 +50,12 @@ omit label, description and validation messages, layout for control in **input g
 
 ![Input group layout](InputGroupWrappers.jpg)
 
+That means, if a control is in **input group**, its **parent** wrapper is one of **$wrappers['inputGroup']['container']**,
+and parent wrapper is in other wrapper, one of **$wrappers['inputGroup']['wrapper']**.
+
 If a control is **not** in input group:
 
 ![Standard layout](StandardWrappers.jpg)
-
-That means, if a control is in **input group**, its **parent** wrapper is **$wrappers['inputGroup']['container']**,
-and they are also in other wrapper, **$wrappers['inputGroup']['wrapper']**.
 
 If control is **not** in input group, it has only **parent** and it is one of **$wrappers['container']**.
 
@@ -99,9 +99,9 @@ These controls supports **floating labels** - they have four different layouts:
 These layouts are for Nette's [CheckboxList](https://api.nette.org/forms/master/Nette/Forms/Controls/CheckboxList.html) and
 [RadioList](https://api.nette.org/forms/master/Nette/Forms/Controls/RadioList.html).
 
-These controls are specific, as they have items. So, there is **wrapper**, representing whole **control element**, and also other
-wrappers for single items. Nette's **$container** (which is null by default) property of these classes, originally the
-**control element**, is **ommited!** by Bootstrap5FormRenderer! Instead of it, there are wrappers in **$wrappers**
+These controls are specific, as they have items. There is **wrapper**, representing whole **control element**, and also other
+wrappers for single items. Nette's **$container** (which is `null` by default) property of these classes, originally the
+**control element**, is **_ommited_** by Bootstrap5FormRenderer! Instead of it, there are wrappers in **$wrappers**
 representing it. It is **'control listInputGroup'** for control in input group, and **'control list'** for rest. Also,
 every item of list in input group have wrapper **'control listInputGroupItem'**, not in input group have
 **'control listItem'**:
