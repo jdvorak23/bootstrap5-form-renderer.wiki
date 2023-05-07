@@ -46,7 +46,9 @@ Description for ControlGroup
 
 
 ## New options
+
 New options processed by **Bootstrap5FormRenderer**
+
 ### floatingLabels
 Define **floatingLabels** for given ControlGroup. Can be redefined on each control individually
 
@@ -108,12 +110,12 @@ This option sets group level grid
 ### col
 Sets default column for group level grid. Can be changed on every item individually
 
-| value          | comment                                                    |
-|----------------|------------------------------------------------------------|
-| `null`, `true` | Default wrapper from $wrappers['group']['col] will be used |
-| `false`        | Default wrapper will be none wrapper                       |
-| `Html`         | Provided Html will be used as a default wrapper            |
-| `string`       | Html::el($value) will be used as a default wrapper         |
+| value          | comment                                                     |
+|----------------|-------------------------------------------------------------|
+| `null`, `true` | Default wrapper from $wrappers['group']['col'] will be used |
+| `false`        | Default wrapper will be none wrapper                        |
+| `Html`         | Provided Html will be used as a default wrapper             |
+| `string`       | Html::el($value) will be used as a default wrapper          |
 
 ### .col
 

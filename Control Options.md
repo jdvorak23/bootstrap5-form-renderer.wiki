@@ -10,10 +10,210 @@ Description for Control. If set as `string`:
 - If **not** in input group, text will be inserted to `$wrappers['description']['item']`
 - If in **input group**, text will be inserted to `$wrappers['description']['inputGroupItem']`
 
-The whole structure will be then in both cases inserted into `$wrappers['description']['container']`.
+The whole structure will be then in both cases inserted into `$wrappers['description']['container']`. 
+Each of mentioned wrappers could be changed through some new option.
 
 | value            | comment                                                                                  |
 |------------------|------------------------------------------------------------------------------------------|
-| `null`, `false`  | By default, no description is set                                                        |
+| `null`, `false`  | By default, no description is set, no wrappers rendered                                  |
 | `string`         | Will be inserted to wrappers as described above                                          |
 | `HtmlStringable` | Used instead of textual description. **Will not** be inserted to any description wrapper |
+
+## New options
+
+New options processed by **Bootstrap5FormRenderer**
+
+### floatingLabel
+Defines **floatingLabel** on / off for given Control.
+
+| value   | comment                                                                                            |
+|---------|----------------------------------------------------------------------------------------------------|
+| `null`  | Default. Value from constructor parameter `$floatingLabels` or ControlGroup option `floatingLabel` |                                                
+| `true`  | Set floating label off                                                                             |
+| `false` | Set floating label on                                                                              |
+
+### groupCol
+Sets individual column for **group level grid**. Have sense only if group level grid is on.
+
+| value          | comment                                                                                                                                      |
+|----------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| `null`, `true` | If wrapper from option `col` on ControlGroup is set, it will be used. If not, default wrapper from `$wrappers['group']['col']` will be used. |
+| `false`        | Default wrapper will be none wrapper                                                                                                         |
+| `Html`         | Provided Html will be used as column wrapper                                                                                                 |
+| `string`       | Html::el($value) will be used as column wrapper                                                                                              |
+
+### .groupCol
+
+| value    | comment                                                 |
+|----------|---------------------------------------------------------|
+| `string` | Css classes added to group level column wrapper, if any |
+
+
+### row
+
+This option sets **control level grid**
+
+| value    | comment                                                                                                                              |
+|----------|--------------------------------------------------------------------------------------------------------------------------------------|
+| `null`   | Default. If previous control is in control level grid, this one will be automatically added to it (if they are in same ControlGroup) |
+| `true`   | Starts new control level grid on this control. Default wrapper $wrappers['controls']['row'] will be used                             |
+| `false`  | Grid will be off. This control will not be in grid. Ends previous, if any                                                            |
+| `Html`   | Starts new control level grid on this control, provided Html will be used as a wrapper                                               |
+| `string` | Starts new control level grid on this control, Html::el($value) will be used as a wrapper                                            |
+
+### .row
+
+| value    | comment                                                 |
+|----------|---------------------------------------------------------|
+| `string` | Css classes added to control level grid wrapper, if any |
+
+### defaultCol
+Sets default column for **control level grid**. It has sense only on control, where control level grid **started** - 
+then it rewrites default wrapper, normally taken from `$wrappers['controls']['col']`.
+Column wrapper can be then changed on every control individually, by option `col`.
+
+| value          | comment                                                          |
+|----------------|------------------------------------------------------------------|
+| `null`, `true` | Default wrapper from `$wrappers['controls']['col']` will be used |
+| `false`        | Default wrapper will be none wrapper                             |
+| `Html`         | Provided Html will be used as a default column wrapper           |
+| `string`       | Html::el($value) will be used as a default column wrapper        |
+
+### col
+Sets individual column for **control level grid**, if it is on.
+
+| value          | comment                                                                                              |
+|----------------|------------------------------------------------------------------------------------------------------|
+| `null`, `true` | Wrapper from $wrappers['controls']['col'], or, if set, wrapper from option `defaultCol` will be used |
+| `false`        | Column wrapper will be none wrapper                                                                  |
+| `Html`         | Provided Html will be used as a column wrapper                                                       |
+| `string`       | Html::el($value) will be used as a column wrapper                                                    |
+
+### .col
+
+| value    | comment                                      |
+|----------|----------------------------------------------|
+| `string` | Css classes added to **col** wrapper, if any |
+
+### buttonGroup
+Is only processed on **buttons, which are not in input group** - every button is automatically added to
+`$wrappers['controls']['buttons']` wrapper. If next processed control is also button (in same ControlGroup / rest controls),
+it is automatically added to this same wrapper. DefaultFormRenderer does something similar.
+
+You can set up differently by this option `buttonGroup`:
+
+| value    | comment                                                                                                                                              |
+|----------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `null`   | Default. If first button, inserted to new `$wrappers['controls']['buttons']` wrapper. If previous button is in button group, this one is added to it |
+| `true`   | Starts new button group on this button. Default wrapper `$wrappers['controls']['buttons']` is used                                                   |
+| `false`  | No button group on this button. Ends previous, if any                                                                                                |
+| `Html`   | Starts new button group on this button, provided Html will be used as a wrapper                                                                      |
+| `string` | Starts new button group on this button, Html::el($value) will be used as a wrapper                                                                   |
+
+### .buttonGroup
+
+| value    | comment                                              |
+|----------|------------------------------------------------------|
+| `string` | Css classes added to **buttonGroup** wrapper, if any |
+
+### inputGroup
+Defines **input group**. Processing value of this option depends on value of `inputGroupSingleMode` -
+that is set by option `inputGroupSingleMode` on ControlGroup, or (if not set) on constructor parameter `$inputGroupSingleMode`.
+
+If `inputGroupSingleMode` is **false** (default):
+
+| value    | comment                                                                                               |
+|----------|-------------------------------------------------------------------------------------------------------|
+| `null`   | Default. If previous control is in input group, this will be automatically added to it                |
+| `true`   | Starts new input group on this control. Default wrapper `$wrappers['controls']['inputGroup']` is used |
+| `false`  | No input group on this control. Ends previous, if any                                                 |
+| `Html`   | Starts new input group on this control, provided Html will be used as a wrapper                       |
+| `string` | Starts new input group on this control, Html::el($value) will be used as a wrapper                    |
+
+If `inputGroupSingleMode` is **true**:
+
+| value    | comment                                                                                                                                                                 |
+|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `null`   | Default. New input group starts on this control. Default wrapper `$wrappers['controls']['inputGroup']` is used                                                          |
+| `true`   | If previous control is in input group, this will be automatically added to it, if not, starts new input group with default wrapper `$wrappers['control']['inputGroup']` |
+| `false`  | No input group on this control. Ends previous, if any                                                                                                                   |
+| `Html`   | Starts new input group on this control, provided Html will be used as a wrapper                                                                                         |
+| `string` | Starts new input group on this control, Html::el($value) will be used as a wrapper                                                                                      |
+
+### .inputGroup
+
+| value    | comment                                             |
+|----------|-----------------------------------------------------|
+| `string` | Css classes added to **inputGroup** wrapper, if any |
+
+### wrapper
+This option have sense only if control is in **input group**. This wrapper is container for parent wrapper. 
+Read carefully about string value. 
+
+| value          | comment                                                                                                                                                                      |
+|----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `null`, `true` | Default. Wrapper from `$wrappers['inputGroup']['wrapper']['shrink']` or `$wrappers['inputGroup']['wrapper']['grow']` is used                                                 |
+| `false`        | This wrapper won't be generated                                                                                                                                              |
+| `Html`         | Provided Html will be used as a wrapper                                                                                                                                      |
+| `string`       | If it is a string, renderer first tries to find own wrapper defined in `$wrappers['inputGroup']['wrapper'][$value]`. If key exists, value will be used as a wrapper. if not: |
+| `string`       | Html::el($value) will be used as a wrapper                                                                                                                                   |
+
+### .wrapper
+
+| value    | comment                                          |
+|----------|--------------------------------------------------|
+| `string` | Css classes added to **wrapper** wrapper, if any |
+
+### parent
+This option always points to the control element container (if it is not null, then is omitted). Default wrapper depends 
+on situation and type of control rendered.
+
+| value          | comment                                                                                                                                                                      |
+|----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `null`, `true` | Default wrapper is used                                                                                                                                                      |
+| `false`        | This wrapper won't be generated                                                                                                                                              |
+| `Html`         | Provided Html will be used as a wrapper                                                                                                                                      |
+| `string`       | Html::el($value) will be used as a wrapper                                                                                                                                   |
+
+### .parent
+
+| value    | comment                                         |
+|----------|-------------------------------------------------|
+| `string` | Css classes added to **parent** wrapper, if any |
+
+### element
+This option defines wrapper, representing control element. It has sense only on controls with items. Only works for 
+RadioList, CheckboxList. Also works for Checkbox, but only if it is in input group.
+
+These classes have property `$container` used for this, but in **Bootstrap5FormRenderer** is this property **omitted!**.
+
+Default wrapper depends on situation.
+
+| value          | comment                                                                                                                                                                      |
+|----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `null`, `true` | Default wrapper is used                                                                                                                                                      |
+| `false`        | This wrapper won't be generated                                                                                                                                              |
+| `Html`         | Provided Html will be used as a wrapper                                                                                                                                      |
+| `string`       | Html::el($value) will be used as a wrapper                                                                                                                                   |
+
+### .element
+
+| value    | comment                                          |
+|----------|--------------------------------------------------|
+| `string` | Css classes added to **element** wrapper, if any |
+
+### item
+This option defines wrapper, which is container for single item of RadioList, CheckboxList. Also for Checkbox, if it is in input group.
+
+| value          | comment                                                                                                                                            |
+|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
+| `null`, `true` | Default wrapper is used. If not in input group - `$wrappers['control']['listItem']`. In input group - `$wrappers['control']['listInputGroupItem']` |
+| `false`        | This wrapper won't be generated                                                                                                                    |
+| `Html`         | Provided Html will be used as a wrapper                                                                                                            |
+| `string`       | Html::el($value) will be used as a wrapper                                                                                                         |
+
+### .item
+
+| value    | comment                                       |
+|----------|-----------------------------------------------|
+| `string` | Css classes added to **item** wrapper, if any |
