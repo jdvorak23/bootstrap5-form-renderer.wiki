@@ -13,10 +13,10 @@ Label for ControlGroup
 
 ### visual
 
-| name            | value          | comment                                                                                                                         |
-|-----------------|----------------|---------------------------------------------------------------------------------------------------------------------------------|
-|                 | true           | Default, will be rendered normally                                                                                              |
-|                 | false          | Controls in this group will be rendered as not being in ControlGroup                                                            |
+| value          | comment                                                                                                                         |
+|----------------|---------------------------------------------------------------------------------------------------------------------------------|
+| true           | Default, will be rendered normally                                                                                              |
+| false          | Controls in this group will be rendered as not being in ControlGroup                                                            |
 
 | name            | value          | comment                                                                                                                         |
 |-----------------|----------------|---------------------------------------------------------------------------------------------------------------------------------|
