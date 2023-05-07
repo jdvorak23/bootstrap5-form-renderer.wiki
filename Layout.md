@@ -46,9 +46,12 @@ it is rendered differently as if it's not. Also, if **floating label** is on, th
 control supports it.
 
 Biggest difference is in **input group**. Items in it needs one more wrapper, so it is more complex. Basically, if we
-omit label, description and validation messages, layout would be:
+omit label, description and validation messages, layout for control in **input group**:
 
 ![Input group layout](InputGroupWrappers.jpg)
+
+If a control is **not** in input group:
+
 ![Standard layout](StandardWrappers.jpg)
 
 That means, if a control is in **input group**, its **parent** wrapper is **$wrappers['inputGroup']['container']**,
