@@ -13,8 +13,8 @@ their value. **All other wrappers and classes can be individually set through so
 
 ## Own Wrappers
 
-Setting up wrappers like $renderer->wrappers['x']['y']=... is good for different setup for one form. If you need your own setup for whole project, 
-just inherit *Wrappers* class, copy-paste **$wrappers** array to overload, and start make your changes to that array directly, 
+Setting up wrappers like `$renderer->wrappers['x']['y']=...` is good for different setup for one form. If you need your own setup for whole project, 
+just inherit `Wrappers` class, copy-paste **$wrappers** array to overload, and start make your changes to that array directly, 
 or define your own Nette's [Html](https://doc.nette.org/en/utils/html-elements) as a wrapper:
 
 ```php
@@ -48,7 +48,7 @@ affixes to label and description (like in DefaultFormRenderer), and default vali
 defined, they are needed to work without own css. How to [get rid of styles described here](css).
 
 Most of the values are used for defining **wrappers** and **classes**. You can easily recognize which is which - 
-**classes always starts with "."** :
+**classes always starts with `.`** :
 
 ```php
 $wrappers['control']['.text'] = 'form-control my-class1 my-class2'; // This is a class
@@ -57,7 +57,7 @@ $wrappers['group']['row'] = 'div class="row mb-2"'; // This is a wrapper
 
 Not only wrappers, also all options, which set classes, always begin with `.`
 
-**When you set classes in $wrappers or through some option, you can always also subtract a class, by adding **!** before
+**When you set classes in $wrappers or through some option, you can always also subtract a class, by adding `!` before
  class**:
 
 ```php
