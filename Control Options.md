@@ -270,14 +270,14 @@ Wrapper for **descriptionItem**. In default `$wrappers` is `null` (not generated
 
 ### error
 
-Sets wrapper for every error item.
+Sets wrapper for every error item on control.
 
-| value          | comment                                                      |
-|----------------|--------------------------------------------------------------|
-| `null`, `true` | Default wrapper is used |
-| `false`        | This wrapper won't be generated                              |
-| `Html`         | Provided Html will be used as a wrapper                      |
-| `string`       | Html::el($value) will be used as a wrapper                   |
+| value          | comment                                    |
+|----------------|--------------------------------------------|
+| `null`, `true` | Default wrapper is used                    |
+| `false`        | This wrapper won't be generated            |
+| `Html`         | Provided Html will be used as a wrapper    |
+| `string`       | Html::el($value) will be used as a wrapper |
 
 ### .error
 
