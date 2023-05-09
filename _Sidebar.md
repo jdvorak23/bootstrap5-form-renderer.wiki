@@ -25,7 +25,7 @@ Reference
 
 Validation
 ---------
-[Options](Options)
+
 Production
 ---------
 
