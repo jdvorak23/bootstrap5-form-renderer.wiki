@@ -9,7 +9,7 @@ Reference
 - [Constructor parameters](Constructor)
 - [Wrappers](Wrappers)
 - [Layout of wrappers](Layout)
-   - [Top](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#top-part)
+   - [Top](Layout/TopWrappers)
    - [Grid and groups](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#group-and-grid-part)
    - [Button](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#buttons)
    - [Checkbox](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#checkbox)
@@ -26,7 +26,7 @@ Reference
 Validation
 ---------
 - [Validation feedback](Validation)
-- 
+
 Production
 ---------
 

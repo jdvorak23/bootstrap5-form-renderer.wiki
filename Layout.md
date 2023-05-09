@@ -8,7 +8,7 @@ In top right corner (red) there is **option** connected to this wrapper.
 ## Top part
 
 Top wrappers structure is very similar like in [DefaultFormRenderer](https://doc.nette.org/en/forms/rendering#toc-renderer).
-Errors are errors on whole form, e.g. something added like this:
+Errors in next picture means errors on whole form, e.g. something added like this:
 ```php
 $form->addError("Some error in whole form");
 ```

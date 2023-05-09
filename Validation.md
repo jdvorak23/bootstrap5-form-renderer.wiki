@@ -98,4 +98,15 @@ Error container is always generated with one empty item. Message is then inserte
 Valid feedback is generated **already** with message (taken from option or default one as described above). In this case,  
 container **will** be generated even if valid message is `''`.
 
+## Errors on whole form
+
+In Nette, you can add error to whole form, like:
+
+```php
+$form->addError("Some error in whole form");
+```
+
+These form errors are generated to layout as described here. Every single error item is inserted to 
+`$wrappers['form']['errorItem']` wrapper, and they are all inserted into `$wrappers['form']['errorContainer']` wrapper. 
+There are no options connected, because this is per-form setup, you can change wrappers for each form, if needed.
 
