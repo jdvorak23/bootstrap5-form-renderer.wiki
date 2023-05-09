@@ -10,8 +10,10 @@ Description for Control. If set as `string`:
 - If **not** in input group, text will be inserted to `$wrappers['description']['item']`
 - If in **input group**, text will be inserted to `$wrappers['description']['inputGroupItem']`
 
-The whole structure will be then in both cases inserted into `$wrappers['description']['container']`. 
-Each of mentioned wrappers could be changed through some new option.
+That can be set differently by option [descriptionItem](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#descriptionitem) 
+The whole structure will be then in both cases inserted into `$wrappers['description']['container']`, 
+which can be changed by option [descriptionContainer](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#descriptioncontainer).
+None of these wrappers will be created if description is set as HtmlStringable.
 
 | value            | comment                                                                                  |
 |------------------|------------------------------------------------------------------------------------------|
@@ -24,23 +26,23 @@ Each of mentioned wrappers could be changed through some new option.
 New options processed by **Bootstrap5FormRenderer**
 
 ### floatingLabel
-Defines **floatingLabel** on / off for given Control.
+Defines **floatingLabel** on / off for given Control. It rewrites constructor / ControlGroup settings.
 
-| value   | comment                                                                                            |
-|---------|----------------------------------------------------------------------------------------------------|
-| `null`  | Default. Value from constructor parameter `$floatingLabels` or ControlGroup option `floatingLabel` |                                                
-| `true`  | Set floating label off                                                                             |
-| `false` | Set floating label on                                                                              |
+| value   | comment                                                                                                                                                                                                 |
+|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `null`  | Default. Value from constructor parameter `$floatingLabels` or ControlGroup option [`floatingLabels`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#floatinglabels) |                                                
+| `true`  | Set floating label **on**                                                                                                                                                                               |
+| `false` | Set floating label **off**                                                                                                                                                                              |
 
 ### groupCol
 Sets individual column for **group level grid**. Have sense only if group level grid is on.
 
-| value          | comment                                                                                                                                      |
-|----------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| `null`, `true` | If wrapper from option `col` on ControlGroup is set, it will be used. If not, default wrapper from `$wrappers['group']['col']` will be used. |
-| `false`        | Default wrapper will be none wrapper                                                                                                         |
-| `Html`         | Provided Html will be used as column wrapper                                                                                                 |
-| `string`       | Html::el($value) will be used as column wrapper                                                                                              |
+| value          | comment                                                                                                                                                                                                                               |
+|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `null`, `true` | If wrapper from [option `col`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#col) on ControlGroup is set, it will be used. If not, default wrapper from `$wrappers['group']['col']` will be used. |
+| `false`        | Default wrapper will be none wrapper                                                                                                                                                                                                  |
+| `Html`         | Provided Html will be used as column wrapper                                                                                                                                                                                          |
+| `string`       | Html::el($value) will be used as column wrapper                                                                                                                                                                                       |
 
 ### .groupCol
 
@@ -56,7 +58,7 @@ This option sets **control level grid**
 | value    | comment                                                                                                                              |
 |----------|--------------------------------------------------------------------------------------------------------------------------------------|
 | `null`   | Default. If previous control is in control level grid, this one will be automatically added to it (if they are in same ControlGroup) |
-| `true`   | Starts new control level grid on this control. Default wrapper $wrappers['controls']['row'] will be used                             |
+| `true`   | Starts new control level grid on this control. Default wrapper `$wrappers['controls']['row']` will be used                           |
 | `false`  | Grid will be off. This control will not be in grid. Ends previous, if any                                                            |
 | `Html`   | Starts new control level grid on this control, provided Html will be used as a wrapper                                               |
 | `string` | Starts new control level grid on this control, Html::el($value) will be used as a wrapper                                            |
@@ -68,9 +70,9 @@ This option sets **control level grid**
 | `string` | Css classes added to control level grid wrapper, if any |
 
 ### defaultCol
-Sets default column for **control level grid**. It has sense only on control, where control level grid **started** - 
+Sets default column for **control level grid**. It has sense only on control, where control level [grid started](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#row) - 
 then it rewrites default wrapper, normally taken from `$wrappers['controls']['col']`.
-Column wrapper can be then changed on every control individually, by option `col`.
+Column wrapper can be then changed on every control individually, by option [`col`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#col).
 
 | value          | comment                                                          |
 |----------------|------------------------------------------------------------------|
@@ -82,12 +84,12 @@ Column wrapper can be then changed on every control individually, by option `col
 ### col
 Sets individual column for **control level grid**, if it is on.
 
-| value          | comment                                                                                              |
-|----------------|------------------------------------------------------------------------------------------------------|
-| `null`, `true` | Wrapper from $wrappers['controls']['col'], or, if set, wrapper from option `defaultCol` will be used |
-| `false`        | Column wrapper will be none wrapper                                                                  |
-| `Html`         | Provided Html will be used as a column wrapper                                                       |
-| `string`       | Html::el($value) will be used as a column wrapper                                                    |
+| value          | comment                                                                                                                                                                                           |
+|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `null`, `true` | Wrapper from `$wrappers['controls']['col']`, or, if set, wrapper from option [`defaultCol`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#defaultcol) will be used |
+| `false`        | Column wrapper will be none wrapper                                                                                                                                                               |
+| `Html`         | Provided Html will be used as a column wrapper                                                                                                                                                    |
+| `string`       | Html::el($value) will be used as a column wrapper                                                                                                                                                 |
 
 ### .col
 
@@ -98,7 +100,7 @@ Sets individual column for **control level grid**, if it is on.
 ### buttonGroup
 Is only processed on **buttons, which are not in input group** - every button is automatically added to
 `$wrappers['controls']['buttons']` wrapper. If next processed control is also button (in same ControlGroup / rest controls),
-it is automatically added to this same wrapper. DefaultFormRenderer does something similar.
+it is automatically added to [this same wrapper](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#group-and-grid-part). DefaultFormRenderer does something similar.
 
 You can set up differently by this option `buttonGroup`:
 
@@ -118,7 +120,8 @@ You can set up differently by this option `buttonGroup`:
 
 ### inputGroup
 Defines **input group**. Processing value of this option depends on value of `inputGroupSingleMode` -
-that is set by option `inputGroupSingleMode` on ControlGroup, or (if not set) on constructor parameter `$inputGroupSingleMode`.
+that is set by option [`inputGroupSingleMode`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#inputgroupsinglemode) 
+on ControlGroup, or (if not set) on constructor parameter `$inputGroupSingleMode`. [There is layout](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#group-and-grid-part).
 
 If `inputGroupSingleMode` is **false** (default):
 
@@ -147,7 +150,7 @@ If `inputGroupSingleMode` is **true**:
 | `string` | Css classes added to **inputGroup** wrapper, if any |
 
 ### wrapper
-This option have sense only if control is in **input group**. This wrapper is container for parent wrapper. 
+This option have sense only if control is in **input group**. [This wrapper is container for parent wrapper](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#control-part). 
 Read carefully about string value. 
 
 | value          | comment                                                                                                                                                                      |
@@ -183,7 +186,7 @@ on situation and type of control rendered.
 
 ### element
 This option defines wrapper, representing control element. It has sense only on controls with items. Only works for 
-RadioList, CheckboxList. Also works for Checkbox, but only if it is in input group.
+[RadioList, CheckboxList](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#checkboxlist-radiolist). Also works for Checkbox, but only if it is in input group.
 
 These classes have property `$container` used for this, but in **Bootstrap5FormRenderer** is this property **omitted!**.
 
@@ -221,7 +224,7 @@ This option defines wrapper, which is container for single item of RadioList, Ch
 ### label
 
 Use to set own label for control. Only [HtmlStringable](https://doc.nette.org/en/utils/html-elements#toc-htmlstringable) 
-supported, any other value type will be omitted. If properly set, $label or $caption parameter of control will be omitted, 
+supported, any other value type will be omitted. If properly set, [$label or $caption](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#control-label-and-caption) parameter of control will be omitted, 
 and this provided label will be used.
 
 | value                                                                               | comment                                   |
@@ -236,7 +239,7 @@ and this provided label will be used.
 
 ### descriptionItem
 
-Wrapper for **textual** description. Not if description is [`HtmlStringable`](https://doc.nette.org/en/utils/html-elements#toc-htmlstringable)
+Wrapper for **textual** [description](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#control-label-and-caption). Not if description is [`HtmlStringable`](https://doc.nette.org/en/utils/html-elements#toc-htmlstringable)
 
 | value          | comment                                                                                                                                            |
 |----------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -253,7 +256,7 @@ Wrapper for **textual** description. Not if description is [`HtmlStringable`](ht
 
 ### descriptionContainer
 
-Wrapper for **descriptionItem**. In default `$wrappers` is `null` (not generated).
+Wrapper for [descriptionItem](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#descriptionitem). In default `$wrappers` is `null` (not generated).
 
 | value          | comment                                                      |
 |----------------|--------------------------------------------------------------|
