@@ -160,7 +160,7 @@ case is this own content generated only. If you set is as **text**, the layout w
 
 **$wrappers['description']['container']** is set to **null** by default, this one is just prepared for some specific needs.
 
-## Feedback
+## Feedback messages
 
 Layout of feedback (if fully generated) contains valid message and error messages. There are three different sets of
 wrappers used. First, if a control is in input group:

@@ -18,7 +18,7 @@ Reference
    - [MultiSelectBox, UploadControl, BaseControl](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#checkboxlist-radiolist)
    - [Label and caption](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#control-label-and-caption)
    - [Description](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#description)
-   - [Feedback](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback)
+   - [Feedback](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback-messages)
 - [Options](Options)
    - on [ControlGroup](ControlGroup%20Options)
    - on [Control](Control%20Options)

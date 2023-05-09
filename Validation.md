@@ -2,7 +2,7 @@
 There are two types of validation - server side and client side. Client side validation could be switched on or off. 
 It needs javascript to work, everything is explained on this page.
 
-There are two constructor parameters influencing client side validation:
+There are two **constructor parameters** influencing client side validation:
 
 `$clientValidation`
 
@@ -13,10 +13,10 @@ There are two constructor parameters influencing client side validation:
 
 `$novalidate`
 
-| value   | comment                                                                                                                                                                                                     |
-|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `true`  | Sets form attribute `novalidate="novalidate"`, built-in or javascript validation is off. Use when you won't use client side validation                                                                      |
-| `false` | Is **default**. Form is checked either by [browser built-in validation](https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation#using_built-in_form_validation), or by javascript, if provided |
+| value   | comment                                                                                                                                                                                                    |
+|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `true`  | Sets form attribute `novalidate="novalidate"`, built-in or javascript validation is off. Use when you won't use client side validation                                                                     |
+| `false` | Is **default**. Form is checked either by [browser built-in validation](https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation#using_built-in_form_validation), or by javascript if provided |
 
 ## Client side validation and javascript
 
@@ -24,13 +24,13 @@ Nette brings quite powerful workaround for client side validation. It creates `d
 control, where information about validation rules is stored. For javascript validation, there is [Nette's validation javascript](https://github.com/nette/forms/blob/master/src/assets/netteForms.js) provided. 
 It evaluates `data-nette-rules` attribute and other requirements, and could show error messages. It does all the hard 
 work, but then only simply shows alert with all error messages. In other words, concrete implementation of messages 
-displaying is up to us - by overloading `Nette.showFormErrors` method. I provide simple working **example** javascript for it.
+displaying is up to us - by overloading `Nette.showFormErrors` method. I provide simple working [example javascript](https://github.com/jdvorak23/bootstrap5-form-renderer-web/blob/main/www/js/validation.js) for it.
 It works only if both mentioned constructor parameters are set to their default value.
 
 ### Quick setup
 
 Just let both mentioned constructor parameters on their defaults, attach [Nette's validation javascript](https://github.com/nette/forms/blob/master/src/assets/netteForms.js) and  
-provided javascript. Client validation then should work.
+[provided validation javascript](https://github.com/jdvorak23/bootstrap5-form-renderer-web/blob/main/www/js/validation.js). Client validation then should work.
 
 ## How it works
 
