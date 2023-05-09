@@ -66,7 +66,7 @@ Let's assume **client validation is off**. Form is sent to the server, and there
 1. Every control **with** error on it will get a class from `$wrappers['error'][.control]` - (`is-invalid` by default)
 2. Element representing whole control of RadioList, CheckboxList or Checkbox (Checkbox only in input group) will get class `$wrappers['error'][.list]` - (`is-invalid` by default). If control element is set to `null` (wrapper is not generated), this class is properly propagated where needed - to child elements (list items wrappers)
 3. When there is input group, it needs to be on **parent** element. Parent element gets class from `$wrappers['error'][.parent]` - (`is-invalid` by default)
-4. Error message(s) are rendered to their container. they are three different and depend on scenario. All of them have class `invalid-feedback` by default
+4. Error message(s) are rendered to their container. they are [three different](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback-messages) and depend on scenario. All of them have class `invalid-feedback` by default
 
 That is **Bootstrap5FormRenderer**'s solution, there is always `is-invalid` class where it is needed to show element with `invalid-feedback` class properly
 
@@ -83,7 +83,7 @@ It's the way how to switch this valid feedback feature of. `is-valid` class is s
 1. Every control **without** error on it will get a class from `$wrappers['valid'][.control]` - (`is-valid` by default)
 2. Element representing whole control of RadioList, CheckboxList or Checkbox (Checkbox only in input group) will get class `$wrappers['valid'][.list]` - (`is-valid` by default). If control element is set to `null` (wrapper is not generated), this class is properly propagated where needed - to child elements (list items wrappers)
 3. When there is input group, it needs to be on **parent** element. Parent element gets class from `$wrappers['valid'][.parent]` - (`is-valid` by default)
-4. If there is some valid message, either from option `feedback`, either from `$wrappers['valid']['message']`, valid message is rendered to its containers. They are three different and depend on scenario. All of them have class `valid-feedback` by default
+4. If there is some valid message, either from option `feedback`, either from `$wrappers['valid']['message']`, valid message is rendered to its containers. They are [three different](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback-messages) and depend on scenario. All of them have class `valid-feedback` by default
 
 I kindly remind we were talking about scenario where **client validation is off**.
 
