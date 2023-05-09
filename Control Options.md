@@ -308,7 +308,7 @@ Sets wrapper for all error [items](error). [Layout is here](https://github.com/j
 
 ### valid
 
-Sets wrapper for valid feedback message
+Sets wrapper for [valid feedback message](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Validation)
 
 | value          | comment                                    |
 |----------------|--------------------------------------------|
@@ -325,7 +325,7 @@ Sets wrapper for valid feedback message
 
 ### validContainer
 
-Sets wrapper for **valid** wrapper
+Sets wrapper for [valid](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#valid) wrapper
 
 | value          | comment                                    |
 |----------------|--------------------------------------------|
@@ -342,9 +342,11 @@ Sets wrapper for **valid** wrapper
 
 ### feedback
 
-Sets valid feedback message for control.
+Sets [valid feedback message](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Validation#server-side-validation-and-wrappers) for control.
 
-| value    | comment                |
-|----------|------------------------|
-| `string` | Valid feedback message |
-
+| value    | comment                                                                   |
+|----------|---------------------------------------------------------------------------|
+| `null`   | Default value from `$wrappers['valid']['message']`                        |
+| `true`   | Will be always generated, with `$wrappers['valid']['message']` as message |
+| `false`  | Valid feedback will not be generated, only if `$clientValidation` is true |
+| `string` | Will be used as text of valid feedback message                            |
