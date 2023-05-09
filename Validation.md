@@ -91,7 +91,7 @@ I kindly remind we were talking about scenario where **client validation is off*
 
 It is very simple. When constructor parameter `$clientValidation` is `true` (it is default value), containers for 
 error messages and for valid feedback are always generated, even if form wasn't validated by the server. They are just 
-prepared for javascript validation. The container (by default) have one of class `invalid-feedback` or `valid-feedback` - 
+prepared for [javascript validation](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Validation#client-side-validation-and-javascript). The container (by default) have one of class `invalid-feedback` or `valid-feedback` - 
 they aren't displayed, because there are no `is-invalid` or `is-valid` class on sibling yet.
 
 Error container is always generated with one empty item. Message is then inserted by javascript upon client validation. 
@@ -106,7 +106,7 @@ In Nette, you can add error to whole form, like:
 $form->addError("Some error in whole form");
 ```
 
-These form errors are generated to layout as described here. Every single error item is inserted to 
+These form errors are generated to layout as [described here](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#top-part). Every single error item is inserted to 
 `$wrappers['form']['errorItem']` wrapper, and they are all inserted into `$wrappers['form']['errorContainer']` wrapper. 
 There are no options connected, because this is per-form setup, you can change wrappers for each form, if needed.
 
