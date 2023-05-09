@@ -12,7 +12,8 @@ Description for Control. If set as `string`:
 
 That can be set differently by option [descriptionItem](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#descriptionitem) 
 The whole structure will be then in both cases inserted into `$wrappers['description']['container']`, 
-which can be changed by option [descriptionContainer](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#descriptioncontainer).
+which can be changed by option [descriptionContainer](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#descriptioncontainer). 
+You can see [picture of wrappers here](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#description).
 None of these wrappers will be created if description is set as HtmlStringable.
 
 | value            | comment                                                                                  |
@@ -273,7 +274,7 @@ Wrapper for [descriptionItem](https://github.com/jdvorak23/bootstrap5-form-rende
 
 ### error
 
-Sets wrapper for every error item on control.
+Sets wrapper for every error **item** on control. [Layout is here](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback-messages), [more about validation here](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Validation). 
 
 | value          | comment                                    |
 |----------------|--------------------------------------------|
@@ -290,7 +291,7 @@ Sets wrapper for every error item on control.
 
 ### errorContainer
 
-Sets wrapper for all error items
+Sets wrapper for all error [items](error). [Layout is here](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback-messages), [more about validation here](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Validation).
 
 | value          | comment                                    |
 |----------------|--------------------------------------------|
