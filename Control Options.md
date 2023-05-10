@@ -344,9 +344,9 @@ Sets wrapper for [valid](https://github.com/jdvorak23/bootstrap5-form-renderer/w
 
 Sets [valid feedback message](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Validation#server-side-validation-and-wrappers) for control.
 
-| value    | comment                                                                   |
-|----------|---------------------------------------------------------------------------|
-| `null`   | Default value from `$wrappers['valid']['message']`                        |
-| `true`   | Will be always generated, with `$wrappers['valid']['message']` as message |
-| `false`  | Valid feedback will not be generated, only if `$clientValidation` is true |
-| `string` | Will be used as text of valid feedback message                            |
+| value    | comment                                                                                                                            |
+|----------|------------------------------------------------------------------------------------------------------------------------------------|
+| `null`   | Default value from `$wrappers['valid']['message']`. If it is empty string, wont't be generated, unless `$clientValidation` is true |
+| `true`   | Will be always generated, with `$wrappers['valid']['message']` as message                                                          |
+| `false`  | Valid feedback will not be generated, only if `$clientValidation` is true                                                          |
+| `string` | Will be used as text of valid feedback message                                                                                     |
