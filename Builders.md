@@ -1,7 +1,7 @@
 There are tons of [options](Options) you can make design with. Some of them are useful rarely, but still it 
 would be a lot to remember.
 
-All example forms from this chapter you can find in [tutorial](bootstrap5-form-renderer-web.xxx/login/)
+All example forms from this chapter you can find in [short tutorial](http://jan-dvorak.cz/login/).
 
 Let's make simple example with login form.
 
