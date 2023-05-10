@@ -22,7 +22,7 @@ Reference
 - [Options](Options)
    - on [ControlGroup](ControlGroup%20Options)
    - on [Control](Control%20Options)
-- [Builders](Builder)
+- [Builders](Builders)
 
 Validation
 ---------
