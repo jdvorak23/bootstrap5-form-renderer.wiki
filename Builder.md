@@ -1,6 +1,8 @@
 There are tons of [options](Options) you can make design with. Some of them are useful rarely, but still it 
 would be a lot to remember.
 
+All example forms from this chapter you can find in [tutorial](bootstrap5-form-renderer-web.xxx/login/)
+
 Let's make simple example with login form.
 
 ```php
@@ -29,3 +31,152 @@ Assume we want it [card-like](https://getbootstrap.com/docs/5.2/components/card/
     </div>
 </div>
 ```
+
+It was the easiest and most straightforward way. To explain design builders, we need some form with more options used. 
+Let's make things little more complicated. There is another way to achieve very same form design:
+
+Template is just this in this and **all following examples**:
+```latte
+{control loginForm}
+```
+
+And everything could be done by Renderer and options:
+
+```php
+    protected function createComponentLoginForm() : Form
+    {
+        $form = new Form();
+        $renderer = new Bootstrap5FormRenderer();
+        $form->setRenderer($renderer);
+        $renderer->wrappers['form']['container'] = 'div class="card" style="max-width:400px"';
+        $form->addGroup('Login')
+            ->setOption('row', 'div class="card-body"')
+            ->setOption('col', 'div class="mb-2"')
+            ->setOption('labelContainer', 'div class="card-header"')
+            ->setOption('container', false);
+        $form->addEmail('email', 'Email')
+            ->addRule($form::EMAIL)
+            ->setRequired('Email is required.');
+        $form->addPassword('password', 'Password')
+            ->setRequired();
+        $form->addSubmit('save', 'Login')
+            ->setOption('.buttonGroup', 'mt-3 !p-3 pt-3');
+        return $form;
+    }
+```
+
+Yes, a lot of options. Ok, there is a reference on all [ControlGroup options](ControlGroup%20Options) and [Control options](Control%20Options), 
+but if you don't remember 50+ options, then you need to find almost every line of code in reference, one-by-one.
+
+There is another big problem with this approach. We hardcoded design to form logic. But this login form could be used 
+on many different places in application, or in other applications. Then, quite probably, on some places we need another design.
+
+It is not good idea to mix logic and design together, I think today everybody knows. The easiest way is to have 
+form factory only to build the form:
+
+```php
+<?php
+namespace App\Forms;
+use Nette\Application\UI\Form;
+
+class LoginFormFactory
+{
+    public function create()
+    {
+        $form = new Form();
+        $form->addGroup('Login');
+        $form->addEmail('email', 'Email')
+            ->addRule($form::EMAIL)
+            ->setRequired('Email is required.');
+        $form->addPassword('password', 'Password')
+            ->setRequired();
+        $form->addSubmit('save', 'Login');
+        return $form;
+    }
+}
+```
+
+And then we can make our design in factory method in component where we need this form, with concrete design:
+
+```php
+protected function createComponentLoginForm() : Form
+{
+    $form = $this->loginFormFactory->create();
+    $renderer = new Bootstrap5FormRenderer(true);
+    $form->setRenderer($renderer);
+    $renderer->wrappers['form']['container'] = 'div class="card" style="max-width:400px"';
+    $form->getGroup('Login')
+        ->setOption('row', 'div class="card-body"')
+        ->setOption('col', 'div class="mb-2"')
+        ->setOption('labelContainer', 'div class="card-header"')
+        ->setOption('container', false);
+    $form['save']->setOption('.buttonGroup', 'mt-3 !p-3 pt-3');
+    return $form;
+}
+```
+
+If you write 
+```php 
+$form->getGroup('...')->
+```
+IDE at least whispers you `setOption()` method. If you do
+```php 
+$form['...']->
+```
+IDE won't whisper even that.
+
+And it's why there are **builders**
+
+## Use of builders
+
+There are three builder classes:
+1. `ControlDesigner` to build options on one Control
+2. `MultiControlDesigner` to build options on more Controls all at once
+3. `GroupDesigner` to build options on ControlGroup
+
+The point of using them is that **every possible option has its method, IDE will whisper you...**. Also you can choose 
+more controls and apply the same design on them, so you save duplicate lines of code.
+
+You don't need to instantiate them. There is class `Jdvorak23\Bootstrap5FormRenderer\Designers\Designer` which does 
+all the work. Let's show an example of use on our loginForm:
+
+```php 
+protected function createComponentLoginForm() : Form
+{
+    $form = $this->loginFormFactory->create();
+    $renderer = new Bootstrap5FormRenderer(true);
+    $form->setRenderer($renderer);
+    $renderer->wrappers['form']['container'] = 'div class="card mx-auto" style="max-width:400px"';
+    $design = new Designer($form);
+    $design->group('Login')
+        ->setGrid('div class="card-body"')
+        ->setColumn('div class="mb-2"')
+        ->setLabelContainer('div class="card-header"')
+        ->setContainer(false);
+    $design('save')->setButtonGroupClasses('mt-3 !p-3 pt-3');
+    return $form;
+}
+```
+
+All you need is just create instance of `Designer` with form as constructor parameter, and you can start work:
+
+```php 
+$design = new Designer($form);
+```
+
+`Designer` have only three methods:
+1. `__invoke()` used in most cases. You select **one or more Controls** you want to design, and then design them all at once. You select controls by their **name**. If you want to select more of them, just divide them by a space, e.g. `$design('email password save')`.
+2. `group()` used to select **one ControlGroup** and then design its options
+3. `all()` used to select **more Controls**. It never selects `hidden` controls. It has three parameters
+   - `$onlyOfGroup` - controls only from given group. If `null` all controls in form are selected
+   - `$onlyOfHtmlTypes` - controls only of some type are selected. Can be more, divided by space. If `null`, no filter applied
+   - `$notOfHtmlTypes` - controls only of not being some type are selected. Can be more, divided by space.  If `null`, no filter applied
+
+To provide one more example, let's assume we want to use larger fields, we would use 
+[`form-control-lg`](https://getbootstrap.com/docs/5.2/forms/form-control/#sizing):
+
+```php 
+$design('email password')->setControlClasses('form-control-lg');
+```
+
+### Use builder to build Options

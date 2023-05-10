@@ -1,10 +1,10 @@
 **Bootstrap5FormRenderer** has default values set by **constructor** parameters and **$wrappers** array. 
-Everything concrete is set by various **options** on ControlGroup and controls. You can set them:
+Everything concrete is set by various **options** on [ControlGroup](ControlGroup%20Options) and [Control](Control%20Options)s. You can set them:
 
 ```php
 $control->setOption('option name', 'option value');
 ```
-There is **a lot** of new processed options, better way is to use **builder** to append options.
+There is **a lot** of new processed options, better way is to use [builder](Builder) to append options.
 
 ## Types of values
 
