@@ -179,4 +179,6 @@ To provide one more example, let's assume we want to use larger fields, we would
 $design('email password')->setControlClasses('form-control-lg');
 ```
 
+There are more tutorials on this website, builders are used everywhere, more info mainly in [base tutorial](http://jan-dvorak.cz/person/form/grids-and-options)
+
 ### Use builder to build Options
