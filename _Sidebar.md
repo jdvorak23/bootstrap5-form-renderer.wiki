@@ -2,7 +2,26 @@ Bootstrap5FormRenderer
 ======================
 
 - [Introduction](Home)
- 
+
+Features
+--------
+
+Validation
+---------
+- [Validation feedback](Validation)
+
+Tutorials
+---------
+
+- [Tutorials](Tutorials)
+
+Production
+---------
+
+- [Css adjustment](css)
+- [Translations](Translations)
+
+
 Reference
 ---------
 
@@ -24,20 +43,11 @@ Reference
    - on [Control](Control%20Options)
 - [Builders](Builders)
 
-Validation
----------
-- [Validation feedback](Validation)
 
-Production
----------
 
-- [Css adjustment](css)
-- [Translations](Translations)
 
-Tutorials
----------
 
-- [Tutorials](Tutorials)
+
 
 
 
