@@ -16,4 +16,4 @@ You can use floating labels together with input group. You should [know about z-
 
 ### Tutorial
 
-[Chapter 3 of PersonFrom] tutorial is about floating labels. They are then used often later in tutorial.
+[Chapter 3 of PersonFrom](http://jan-dvorak.cz/person/form/floating-labels) tutorial is about floating labels. They are then used often later in tutorial.
