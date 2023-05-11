@@ -350,3 +350,20 @@ Sets [valid feedback message](https://github.com/jdvorak23/bootstrap5-form-rende
 | `true`   | Will be always generated, with `$wrappers['valid']['message']` as message                                                          |
 | `false`  | Valid feedback will not be generated, only if `$clientValidation` is true                                                          |
 | `string` | Will be used as text of valid feedback message                                                                                     |
+
+### pseudoBefore
+
+Insert Control-like pseudo element before Control.
+
+| value                    | comment |
+|--------------------------|---------|
+| `HtmlFactory`            |         |
+| `array` of `HtmlFactory` |         |
+
+### pseudoAfter
+Insert ControlGroup-like pseudo element after ControlGroup
+
+| value                    | comment |
+|--------------------------|---------|
+| `HtmlFactory`            |         | 
+| `array` of `HtmlFactory` |         |

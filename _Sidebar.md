@@ -45,6 +45,7 @@ Reference
 - [Options](Options)
    - on [ControlGroup](ControlGroup%20Options)
    - on [Control](Control%20Options)
+   - on [pseudo-element](Pseudo-element%20Options)
 - [Builders](Builders)
 - [HtmlFactory](HtmlFactory)
 
