@@ -6,7 +6,7 @@ But you can create your own, and use it **instead of the default one**. Also, it
 insert your own HTML anywhere into the form.
 
 It has two constructor parameters, **both are optional**. Not specified parameter is then automatically added by 
-the renderer with default one.
+the renderer with default one upon rendering starts.
 
 **parameter $options**
 

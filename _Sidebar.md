@@ -8,7 +8,7 @@ Features
 
 - Floating labels
 - Input group
-- Inserting own HTML anywhere
+- [Inserting own HTML](Inserting%20HTML)
 
 Validation
 ---------
