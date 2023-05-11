@@ -158,7 +158,7 @@ are not sure, there is always comment for builder method. It describes itself, d
  }
 ```
 
-You can choose more controls and apply the same design on them, so you save duplicate lines of code.
+With `MultiControlDesigner` you can choose more controls and apply the same design on them, so you save duplicate lines of code.
 
 ### Designer
 
@@ -189,21 +189,24 @@ All you need is just create instance of `Designer` with form as constructor para
 $design = new Designer($form);
 ```
 
-`Designer` have only three methods:
-1. `__invoke()` used in most cases. You select **one or more Controls** you want to design, and then design them all at once. You select controls by their **name**. If you want to select more of them, just divide them by a space, e.g. `$design('email password save')`.
-2. `group()` used to select **one ControlGroup** and then design its options
+`Designer` have these methods:
+1. `__invoke()` used in most cases. You select **one or more Controls** you want to design, and then design them all at once. You select controls by their **name**. If you want to select more of them, just divide them by a space, e.g. `$design('email password save')`. If you only need to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options), leave it default (*null*)
+2. `group()` used to select **one ControlGroup** and then design its options. If you only need to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options), leave it default (*null*)
 3. `all()` used to select **more Controls**. It never selects `hidden` controls. It has three parameters
    - `$onlyOfGroup` - controls only from given group. If `null` all controls in form are selected
    - `$onlyOfHtmlTypes` - controls only of some type are selected. Can be more, divided by space. If `null`, no filter applied
    - `$notOfHtmlTypes` - controls only of not being some type are selected. Can be more, divided by space.  If `null`, no filter applied
+4. `pseudo()` used to start build pseudo-element
 
 To provide one more example, let's assume we want to use larger fields, we would use 
 [`form-control-lg`](https://getbootstrap.com/docs/5.2/forms/form-control/#sizing):
 
 ```php 
 $design('email password')->setControlClasses('form-control-lg');
+// Or button included
+$design->all()->setControlClasses('form-control-lg');
 ```
 
-There are more tutorials on this website, builders are used everywhere, more info mainly in [base tutorial](http://jan-dvorak.cz/person/form/grids-and-options)
+There are more tutorials on this website, builders are used everywhere, more info mainly in [base PersonForm tutorial](http://jan-dvorak.cz/person/form/grids-and-options)
 
 ### Use builder to build Options
