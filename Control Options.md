@@ -367,3 +367,11 @@ Insert ControlGroup-like pseudo element after ControlGroup
 |--------------------------|---------|
 | `HtmlFactory`            |         | 
 | `array` of `HtmlFactory` |         |
+
+### htmlFactory
+
+Provide own [`HtmlFactory`](HtmlFactory) instead of the default one
+
+| value         | comment |
+|---------------|---------|
+| `HtmlFactory` |         | 

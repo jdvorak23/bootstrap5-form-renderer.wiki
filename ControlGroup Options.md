@@ -140,6 +140,7 @@ Description container. Generated only if [description](https://github.com/jdvora
 | `string` | Css classes added to [descriptionContainer](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#descriptioncontainer) wrapper, if any |
 
 ### pseudoBefore
+
 Insert ControlGroup-like pseudo element before ControlGroup
 
 | value         | comment |
@@ -147,7 +148,16 @@ Insert ControlGroup-like pseudo element before ControlGroup
 | `HtmlFactory` |         |
 
 ### pseudoAfter
+
 Insert ControlGroup-like pseudo element after ControlGroup
+
+| value         | comment |
+|---------------|---------|
+| `HtmlFactory` |         | 
+
+### htmlFactory
+
+Provide own [`HtmlFactory`](HtmlFactory) instead of the default one
 
 | value         | comment |
 |---------------|---------|
