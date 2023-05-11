@@ -18,10 +18,14 @@ you need set is **content** - desired Html to insert, and set up [before](https:
 
 If you want to insert Html somewhere around control, it's a little more complicated. If there are wrappers like grid's 
 **rows** and **columns**, **input group** or **button group**, you must specify where to insert. You have to create Control-like pseudo-element, 
-and sets its [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options) and / or its 
+and sets its [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Pseudo-element%20Options#options-for-pseudo-elements) and / or its 
 [Wrappers](Wrappers). Then you insert it [before](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#pseudobefore) / [after](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#pseudoafter) some real Control, and it will be rendered just like any other 
 real Control to the wrappers **mentioned above**.
 
+Pseudo-element is represented by instance of [HtmlFactory](HtmlFactory).
 
+### Tutorial
+
+[Chapter 9. of PersonForm tutorial](http://jan-dvorak.cz/person/form/inserting-html) is about inserting own HTML.
 
 
