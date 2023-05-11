@@ -33,14 +33,18 @@ Assume we want it [card-like](https://getbootstrap.com/docs/5.2/components/card/
 ```
 
 It was the easiest and most straightforward way. To explain design builders, we need some form with more options used. 
-Let's make things little more complicated. There is another way to achieve very same form design:
+Let's make things little more complicated. There is another (tricky) way to achieve very same form design,and it would be 
+better example for us:
 
-Template is just this in this and **all following examples**:
+Template is just this in **all following examples**:
 ```latte
 {control loginForm}
 ```
 
-And everything could be done by Renderer and options:
+And everything could be done by Renderer and options, we use [group level grid](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#group-and-grid-part) 
+not with classes `row` and `col`, but for `card-body` and margins. We use [form container](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#group-and-grid-part) 
+for `card` and [group label](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#group-and-grid-part) for 
+`card-header`:
 
 ```php
     protected function createComponentLoginForm() : Form

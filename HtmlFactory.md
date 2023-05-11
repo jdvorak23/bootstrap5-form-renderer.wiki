@@ -16,7 +16,7 @@ the renderer with default one.
 | `ComponentDesigner` | Used mostly, `HtmlFactory` subtract `Options` from any single Designer |
 | `Options`           | Directly inserted `Options`                                            |
 
-`Options` means class `Jdvorak23\Bootstrap5FormRenderer\Options`, which is used to manage options. 
+`Options` means class `Jdvorak23\Bootstrap5FormRenderer\Options`, which is used to manage [options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options). 
 If you provide your own `HtmlFactory` with predefined `Options` to Control or ControlGroup, they are used 
 as **defaults**. It means, if you set **same** option directly on Control or ControlGroup, you rewrite this default one.
 
