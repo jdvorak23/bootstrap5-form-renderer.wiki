@@ -6,7 +6,7 @@ and [grid](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#gro
 including input group and button group.
 
 This pseudo-element is represented by instance of class [HtmlFactory](HtmlFactory) - [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#group-and-grid-part) 
-and [Wrapper](Wrappers) provided to it influence how it will be rendered.
+and [Wrappers](Wrappers) provided to it influence how it will be rendered.
 
 There is [builder](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Builders#use-of-builders) provided 
 to help prepare options influencing pseudo-elements.
@@ -27,10 +27,10 @@ $design('my_control')->insertHtmlBefore($elementFactory);
 Pseudo-elements are inserted by [`pseudoBefore`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#pseudobefore) and
 [`pseudoAfter`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#pseudoafter) options on ControlGroup, 
 and [`pseudoBefore`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#pseudobefore) and
-[`pseudoAfter`]([https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#pseudoafter) options on Control. 
+[`pseudoAfter`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#pseudoafter) options on Control. 
 It can be one instance of `HtmlFactory`, or array of them.
 
-It is better to use builder for it, it adds it automatically to the array:
+It is better to use builder for it. It adds it automatically to the array:
 ```php 
 $design('my_control')->insertHtmlBefore($elementFactory1)
     ->insertHtmlBefore($elementFactory2)
@@ -46,7 +46,7 @@ Option `content` is only usable also for ControlGroup, rest are only usable for 
 | value                                                  | comment                                                     |
 |--------------------------------------------------------|-------------------------------------------------------------|
 | `string`                                               | Inserted as content. Can be anything  convertable to string |
-| [`Html`](https://doc.nette.org/en/utils/html-elements) |                                                             |
+| [`Html`](https://doc.nette.org/en/utils/html-elements) | Nette's Html                                                |
 
 ### type
 
