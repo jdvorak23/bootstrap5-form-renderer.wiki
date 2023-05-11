@@ -4,7 +4,24 @@ as [HtmlStringable](https://doc.nette.org/en/utils/html-elements#toc-htmlstringa
 You can use your own [Html](https://doc.nette.org/en/utils/html-elements) instead of any default [Wrapper](Wrappers), or 
 instead of any concrete wrapper by various [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options). 
 It is good to mention, that you can provide [Html](https://doc.nette.org/en/utils/html-elements) as a wrapper, and 
-it doesn't have to be empty. You can add any HTML to it. Rendered elements will be then added after that smuggled content.
+it doesn't have to be empty. You can add any HTML to it. Rendered elements will be then added after that smuggled content. 
+It is not very conceptual, but in some cases could be effective. 
 
-But
+Every provided `Html` to the renderer is always cloned.
+
+## Inserting HTML chunks to the form
+
+The problem with inserting own HTML somewhere is definition of that *somewhere*. **Bootstrap5FormRenderer** offers 
+possibility to insert own HTML by creating pseudo-elements. It can be ControlGroup-like, which is very simple. All wrappers 
+like both grid systems are **in** ControlGroup, so ControlGroup-like pseudo-element has always fixed place. Only what 
+you need set is **content** - desired Html to insert, and set up before / after real ControlGroup it should be rendered.
+
+If you want to insert Html somewhere around control, it's a little more complicated. If there are wrappers like grid's 
+**rows** and **columns**, **input group** or **button group**, you must specify where to insert. You have to create Control-like pseudo-element, 
+and sets its [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options) and / or its 
+[Wrappers](Wrappers). Then you insert it before / after some real Control, and it will be rendered just like any other 
+real Control to the wrappers **mentioned above**.
+
+
+
 
