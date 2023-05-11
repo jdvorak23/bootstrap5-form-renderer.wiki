@@ -6,6 +6,10 @@ Bootstrap5FormRenderer
 Features
 --------
 
+- Floating labels
+- Input group
+- Inserting own HTML anywhere
+
 Validation
 ---------
 - [Validation feedback](Validation)
@@ -42,6 +46,7 @@ Reference
    - on [ControlGroup](ControlGroup%20Options)
    - on [Control](Control%20Options)
 - [Builders](Builders)
+- [HtmlFactory](HtmlFactory)
 
 
 
