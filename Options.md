@@ -4,7 +4,7 @@ Everything concrete is set by various **options** on [ControlGroup](ControlGroup
 ```php
 $control->setOption('option name', 'option value');
 ```
-There is **a lot** of new processed options, better way is to use [builder](Builder) to append options.
+There is **a lot** of new processed options, better way is to use [builders](Builders) to append options.
 
 ## Types of values
 
@@ -38,3 +38,12 @@ This example removes class `form-control` from control element and adds a class 
 
 **Class option** is always processed at last, that means no other class would be added / removed after that. 
 More info on this in [wrappers reference](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Wrappers#meanings-and-types-of-values).
+
+## Class Options
+
+There is a class `Jdvorak23\Bootstrap5FormRenderer\Options`, which is used to manage options on Control, ControlGroup 
+or even pseudo-element. It can be used when [creating own HtmlFactory](HtmlFactory). The best practice is to create 
+it with some [builder](Builders).
+
+If you provide `Options`, it's treated as **default options** - if you set **same** option directly on Control or ControlGroup, 
+you rewrite this default one.
