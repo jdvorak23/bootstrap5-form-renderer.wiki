@@ -133,16 +133,37 @@ And it's why there are **builders**
 
 ## Use of builders
 
-There are three builder classes:
-1. `ControlDesigner` to build options on one Control
+There are four builder classes:
+1. `ControlDesigner` to build options for one Control
 2. `MultiControlDesigner` to build options on more Controls all at once
-3. `GroupDesigner` to build options on ControlGroup
+3. `GroupDesigner` to build options for ControlGroup
+4. `PseudoDesigner` to build options for pseudo-element (our HTML inserted to the form)
 
-The point of using them is that **every possible option has its method, IDE will whisper you...**. Also you can choose 
-more controls and apply the same design on them, so you save duplicate lines of code.
+The point of using them is that **every possible option has its method, IDE will whisper you...**. If you 
+are not sure, there is always comment for builder method. It describes itself, describes wrapper connected to the option 
+(if any) and other essential information about. Example:
+```php 
+ /**
+  * Set default column wrapper for control level grid
+  * Works and have sense only on first control (or pseudo), where control level grid is set
+  * If not set, default wrapper is taken from **$wrappers['controls']['col']**
+  * Can be changed on every control individually by option 'col'
+  * @param bool|Html|string|null $defaultCol option 'defaultCol'
+  * @return $this
+  */
+ public function setDefaultColumn(null|bool|Html|string $defaultCol): static
+ {
+     $this->setOption('defaultCol', $defaultCol);
+     return $this;
+ }
+```
 
-You don't need to instantiate them. There is class `Jdvorak23\Bootstrap5FormRenderer\Designers\Designer` which does 
-all the work. Let's show an example of use on our loginForm:
+You can choose more controls and apply the same design on them, so you save duplicate lines of code.
+
+### Designer
+
+You don't need to instantiate above classes. There is class `Jdvorak23\Bootstrap5FormRenderer\Designers\Designer` which does 
+all the work. Let's show an example of use in our LoginForm:
 
 ```php 
 protected function createComponentLoginForm() : Form
