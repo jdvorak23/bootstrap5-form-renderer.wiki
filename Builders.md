@@ -1,7 +1,7 @@
 There are tons of [options](Options) you can make design with. Some of them are useful rarely, but still it 
 would be a lot to remember.
 
-All example forms from this chapter you can find in [short tutorial](http://jan-dvorak.cz/login/).
+All example forms from this chapter you can find in [short tutorial](http://jan-dvorak.cz/login/form/base-form).
 
 Let's make simple example with login form.
 
@@ -207,6 +207,16 @@ $design('email password')->setControlClasses('form-control-lg');
 $design->all()->setControlClasses('form-control-lg');
 ```
 
-There are more tutorials on this website, builders are used everywhere, more info mainly in [base PersonForm tutorial](http://jan-dvorak.cz/person/form/grids-and-options)
+There are more tutorials on this website, builders are used everywhere, more info mainly in [PersonForm tutorial](http://jan-dvorak.cz/person/form/grids-and-options#designer)
 
 ### Use builder to build Options
+
+You can use any of single builders to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options) and 
+use it for [HtmlFactory](HtmlFactory)
+
+## Tutorials
+
+- Above-mentioned [simple LoginForm](http://bootstrap5-form-renderer-web.xxx/login/form/base-form)
+- [Chapter 2.4 of PersonFrom tutorial](http://bootstrap5-form-renderer-web.xxx/person/form/grids-and-options#designer) introduces `Designer` and then is used in whole rest tutorial
+- [Chapter 8 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/predefined-options) describes how to use `htmlFactory` to predefine `Options` or use own `Wrappers`
+- [Chapter 9 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/inserting-html) describes how to use `htmlFactory` and set its `Options` for inserting own HTML
