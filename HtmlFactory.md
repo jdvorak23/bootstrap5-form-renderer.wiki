@@ -6,5 +6,32 @@ But you can create your own, and use it **instead of the default one**. Also, it
 insert your own HTML anywhere into the form.
 
 It has two constructor parameters, **both are optional**. Not specified parameter is then automatically added by 
-the renderer with default.
+the renderer with default one.
+
+**parameter $options**
+
+| value               | comment                                                                |
+|---------------------|------------------------------------------------------------------------|
+| `null`              | It is default. `Options` is not set, there is no default `Options`     |
+| `ComponentDesigner` | Used mostly, `HtmlFactory` subtract `Options` from any single Designer |
+| `Options`           | Directly inserted `Options`                                            |
+
+`Options` means class `Jdvorak23\Bootstrap5FormRenderer\Options`, which is used to manage options. 
+If you provide your own `HtmlFactory` with predefined `Options` to Control or ControlGroup, they are used 
+as **defaults**. It means, if you set **same** option directly on Control or ControlGroup, you rewrite this default one.
+
+**parameter $wrappers**
+
+| value      | comment                                                                  |
+|------------|--------------------------------------------------------------------------|
+| `null`     | It is default. `Wrappers` is not set, default from renderer will be used |
+| `Wrappers` | Used instead of the default one                                          |
+
+`Wrappers` means class `Jdvorak23\Bootstrap5FormRenderer\Wrappers` which is [described here](Wrappers).
+
+### Use
+
+When you create your own `HtmlFactory`, you can append it to Control or ControlGroup by option `htmlFactory`. 
+After that, it will be used instead of the default one. You can use same factory for more elements, don't need to clone, 
+it's done automatically by the renderer.
 
