@@ -6,7 +6,7 @@ Bootstrap5FormRenderer
 Features
 --------
 
-- Floating labels
+- [Floating labels](Floating%20Labels)
 - Input group
 - [Inserting own HTML](Inserting%20HTML)
 
@@ -30,6 +30,12 @@ Reference
 ---------
 
 - [Constructor parameters](Constructor)
+- [Builders](Builders)
+- [HtmlFactory](HtmlFactory)
+- [Options](Options)
+  - on [ControlGroup](ControlGroup%20Options)
+  - on [Control](Control%20Options)
+  - on [pseudo-element](Pseudo-element%20Options)
 - [Wrappers](Wrappers)
 - [Layout of wrappers](Layout)
    - [Top](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#top-part)
@@ -42,12 +48,8 @@ Reference
    - [Label and caption](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#control-label-and-caption)
    - [Description](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#description)
    - [Feedback](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback-messages)
-- [Options](Options)
-   - on [ControlGroup](ControlGroup%20Options)
-   - on [Control](Control%20Options)
-   - on [pseudo-element](Pseudo-element%20Options)
-- [Builders](Builders)
-- [HtmlFactory](HtmlFactory)
+
+
 
 
 
