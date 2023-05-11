@@ -141,24 +141,26 @@ Description container. Generated only if [description](https://github.com/jdvora
 
 ### pseudoBefore
 
-Insert ControlGroup-like pseudo element before ControlGroup
+Insert ControlGroup-like [pseudo-element](Pseudo-element%20Options) before ControlGroup
 
-| value         | comment |
-|---------------|---------|
-| `HtmlFactory` |         |
+| value                                   | comment |
+|-----------------------------------------|---------|
+| [`HtmlFactory`](HtmlFactory)            |         |
+| `array` of [`HtmlFactory`](HtmlFactory) |         |
 
 ### pseudoAfter
 
-Insert ControlGroup-like pseudo element after ControlGroup
+Insert ControlGroup-like [pseudo-element](Pseudo-element%20Options) after ControlGroup
 
-| value         | comment |
-|---------------|---------|
-| `HtmlFactory` |         | 
+| value                                   | comment |
+|-----------------------------------------|---------|
+| [`HtmlFactory`](HtmlFactory)            |         | 
+| `array` of [`HtmlFactory`](HtmlFactory) |         |
 
 ### htmlFactory
 
 Provide own [`HtmlFactory`](HtmlFactory) instead of the default one
 
-| value         | comment |
-|---------------|---------|
-| `HtmlFactory` |         | 
+| value                        | comment |
+|------------------------------|---------|
+| [`HtmlFactory`](HtmlFactory) |         | 

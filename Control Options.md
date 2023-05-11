@@ -353,25 +353,25 @@ Sets [valid feedback message](https://github.com/jdvorak23/bootstrap5-form-rende
 
 ### pseudoBefore
 
-Insert Control-like pseudo element before Control.
+Insert Control-like [pseudo-element](Pseudo-element%20Options) before Control.
 
-| value                    | comment |
-|--------------------------|---------|
-| `HtmlFactory`            |         |
-| `array` of `HtmlFactory` |         |
+| value                                   | comment |
+|-----------------------------------------|---------|
+| [`HtmlFactory`](HtmlFactory)            |         |
+| `array` of [`HtmlFactory`](HtmlFactory) |         |
 
 ### pseudoAfter
-Insert ControlGroup-like pseudo element after ControlGroup
+Insert Control-like [pseudo-element](Pseudo-element%20Options) after Control.
 
-| value                    | comment |
-|--------------------------|---------|
-| `HtmlFactory`            |         | 
-| `array` of `HtmlFactory` |         |
+| value                                   | comment |
+|-----------------------------------------|---------|
+| [`HtmlFactory`](HtmlFactory)            |         | 
+| `array` of [`HtmlFactory`](HtmlFactory) |         |
 
 ### htmlFactory
 
-Provide own [`HtmlFactory`](HtmlFactory) instead of the default one
+Provide own [`HtmlFactory`](HtmlFactory) instead of the default one.
 
-| value         | comment |
-|---------------|---------|
-| `HtmlFactory` |         | 
+| value                        | comment |
+|------------------------------|---------|
+| [`HtmlFactory`](HtmlFactory) |         | 

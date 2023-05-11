@@ -37,6 +37,10 @@ $design('my_control')->insertHtmlBefore($elementFactory1)
     ->insertHtmlAfter($elementFactory3);
 ```
 
+### Tutorial
+
+[Chapter 9 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/inserting-html) is about inserting HTML and pseudo-elements.
+
 ## Options for pseudo-elements
 
 Option `content` is only usable also for ControlGroup, rest are only usable for Controls
