@@ -29,9 +29,14 @@ as **defaults**. It means, if you set **same** option directly on Control or Con
 
 `Wrappers` means class `Jdvorak23\Bootstrap5FormRenderer\Wrappers` which is [described here](Wrappers).
 
-### Use
+## Use
 
-When you create your own `HtmlFactory`, you can append it to Control or ControlGroup by option `htmlFactory`. 
+When you create your own `HtmlFactory`, you can append it to Control or ControlGroup by option [`htmlFactory`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#htmlfactory). 
 After that, it will be used instead of the default one. You can use same factory for more elements, don't need to clone, 
 it's done automatically by the renderer.
 
+Or you can create [pseudo-element](Pseudo-element%20Options) for inserting own Html into the form, it is also represented by `htmlFactory`.
+
+### Tutorial
+- [Chapter 8 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/predefined-options) describes how to use `htmlFactory` to predefine `Options` or use own `Wrappers`
+- [Chapter 9 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/inserting-html) describes how to use `htmlFactory` for inserting own HTML
