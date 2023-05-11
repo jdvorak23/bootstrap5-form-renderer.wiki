@@ -218,5 +218,5 @@ use it for [HtmlFactory](HtmlFactory)
 
 - Above-mentioned [simple LoginForm](http://bootstrap5-form-renderer-web.xxx/login/form/base-form)
 - [Chapter 2.4 of PersonFrom tutorial](http://bootstrap5-form-renderer-web.xxx/person/form/grids-and-options#designer) introduces `Designer` and then is used in whole rest tutorial
-- [Chapter 8 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/predefined-options) describes how to use `htmlFactory` to predefine `Options` or use own `Wrappers`
-- [Chapter 9 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/inserting-html) describes how to use `htmlFactory` and set its `Options` for inserting own HTML
+- [Chapter 8 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/predefined-options) describes how to use `Designer` to predefine `Options` for `htmlFactory`
+- [Chapter 9 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/inserting-html) describes how to use `Designer` to define [pseudo-element](Pseudo-element%20Options)
