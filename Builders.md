@@ -190,7 +190,7 @@ $design = new Designer($form);
 ```
 
 `Designer` have these methods:
-1. `__invoke()` used in most cases. You select **one or more Controls** you want to design, and then design them all at once. You select controls by their **name**. If you want to select more of them, just divide them by a space, e.g. `$design('email password save')`. If you only need to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options), leave it default (`null`)
+1. `__invoke()` used in most cases. You select **one or more Controls** you want to design, and then design them all at once. You select controls by their **name**. If you want to select more of them, just divide them by a space, e.g. `$design('email password save')`. If you only need to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options), leave it default (`null`). If you have [Container](https://doc.nette.org/en/forms/controls#toc-addcontainer) in form, you must provide **full name**, e.g. with container `$person`, name of control is `person-my_control`
 2. `group()` used to select **one ControlGroup** and then design its options. If you only need to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options), leave it default (`null`)
 3. `all()` used to select **more Controls**. It never selects `hidden` controls. It has three parameters
    - `$onlyOfGroup` - controls only from given group. If `null` all controls in form are selected

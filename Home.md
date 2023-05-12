@@ -14,7 +14,7 @@ Bootstrap5FormRenderer is prepared for every [Bootstrap5's form feature](https:/
 like **floating labels**, **input groups**, **validation** and everything around it. It supports two 
 independent and easily setupable **grids** for making custom layouts.
 
-Still, Bootstrap5FormRenderer is based on Nette's [DefaultFormRenderer](https://doc.nette.org/en/forms/rendering#toc-renderer), 
+Still, **Bootstrap5FormRenderer** is based on Nette's [DefaultFormRenderer](https://doc.nette.org/en/forms/rendering#toc-renderer), 
 retains its spirit of how things are made. There is also similar [**$wrappers**](Wrappers) array, where are 
 all default wrappers, predefined for Bootstrap 5. There are new **options** on **controls** and **groups** to 
 specifically set up your needs.
@@ -30,15 +30,14 @@ Bootstrap 5 - they are replaced by **styles**, but for production they should be
 ### Adjustment and settings
 
 There are five levels of how everything could be set:
-- 5 settings in constructor, changing behaviour for whole form
-- [**$wrappers** array](Wrappers), where default wrappers can be adjusted. It has much more values against *DefaultFormRenderer*
-- There are already some **options** processed by *DefaultFormRenderer*. **Bootstrap5FormRenderer** preserves most of them and process:
+- [5 settings in constructor](Constructor), changing behaviour for whole form
+- [**$wrappers** array](Wrappers), where default wrappers can be adjusted. It has much more values against [DefaultFormRenderer](https://doc.nette.org/en/forms/rendering#toc-renderer)
+- There are already some **options** processed by [DefaultFormRenderer](https://doc.nette.org/en/forms/rendering#toc-renderer). **Bootstrap5FormRenderer** preserves most of them and process:
   - 13 new **options** on [ControlGroup](ControlGroup%20Options), supports all 5 previously defined by DefaultFormRenderer 
   - 44 new **options** on [Control](Control%20Options)
   
   None of them need to be remembered, there are [builders](Builders) for both components
 - You can use your **predefined options** and different instance of **wrappers** for some controls to automate some repetitive scenarios
-- You can define your own layout to be rendered, if not satisfied with predefined ones, for whole form or for some specific controls. 
-It could be as easy as only changing order of ~5 lines of code in inherited class.
+- You can [insert your own HTML](Inserting%20HTML) to the form
 
 
