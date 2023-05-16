@@ -10,7 +10,7 @@ You can set floating labels on / off (`true` or `false`):
 
 - On every single Control by option [`floatingLabel`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#floatinglabel)
 - If not set on control, by option [`floatingLabels`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#floatinglabels) on ControlGroup (sets all Controls in ControlGroup)
-- If none above set, by constructor parameter `$floatingLabels` for all Controls. It is `false` by default.
+- If none above set, by constructor parameter [`$floatingLabels`](Constructor) for all Controls. It is `false` by default.
 
 You can use floating labels together with input group. You should [know about z-index and height](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/css).
 

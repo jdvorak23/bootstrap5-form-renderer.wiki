@@ -7,7 +7,7 @@ Features
 --------
 
 - [Floating labels](Floating%20Labels)
-- Input group
+- [Input group](Input%20group)
 - [Inserting own HTML](Inserting%20HTML)
 
 Validation
