@@ -22,6 +22,9 @@ provided to handle it.
 [description](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#description), no classes are automatically added, 
 and you should add classes for rounding corners manually for that provided element, or use provided javascript.
 
+Input group designed by **Bootstrap5FormRenderer** is quite bigger feature than [Bootstrap 5 base use](https://getbootstrap.com/docs/5.2/forms/input-group/). 
+Especially responsive input group could be tool for designing modern and fully responsive froms.
+
 ### Learning input group
 
 Input group is a big topic, there is a lot about it on wiki and tutorials. You can learn:

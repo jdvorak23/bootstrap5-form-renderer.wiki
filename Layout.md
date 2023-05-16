@@ -141,20 +141,22 @@ $this->label = Html::el('label');
 ```
 Real **label** will be then **container** (wrapper) for anything in **caption**.
 
-If you set this ($label or $caption) parameter to **null** or **false**, DefaultFormRenderer will always render empty label tag.
+If you set this ($label or $caption) parameter to **null** or **false**, DefaultFormRenderer will always render empty label tag. 
+Only for [Button](https://api.nette.org/forms/master/Nette/Forms/Controls/Button.html) and its descendants is label always omitted. 
 It is because you set **caption** to **null** or **false**, not label itself.
 
 **Bootstrap5FormRenderer** works differently. If you set this ($label or $caption) parameter to **null** or **false**,
 the whole label will be omitted.
 
-There is also option on control processed by Bootstrap5FormRenderer - **label**. If you set it, everything change -
-($label or $caption) parameter will be omitted, and the value provided to **option label** on control (only [HtmlStringable](https://doc.nette.org/en/utils/html-elements#toc-htmlstringable) allowed)
-will be used as **label**.
+There is also option on control processed by Bootstrap5FormRenderer - [label](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#label). If you set it, everything change -
+($label or $caption) parameter will be omitted, and the value provided to this **option** is used instead. Only [HtmlStringable](https://doc.nette.org/en/utils/html-elements#toc-htmlstringable) allowed.
 
 ## Description
 
 Description could be defined as [HtmlStringable](https://api.nette.org/utils/master/Nette/HtmlStringable.html), in that
-case is this own content generated only. If you set is as **text**, the layout will be (again different for input group yes/no):
+case is this own content generated only. In that case, it is not changed by the renderer in any way. 
+
+If you set it as **text**, the layout will be (again different for input group yes/no):
 
 ![Description layout](DescriptionWrappers.jpg)
 
