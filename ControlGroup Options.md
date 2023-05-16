@@ -146,7 +146,6 @@ Insert ControlGroup-like [pseudo-element](Pseudo-element%20Options) before Contr
 | value                                   | comment |
 |-----------------------------------------|---------|
 | [`HtmlFactory`](HtmlFactory)            |         |
-| `array` of [`HtmlFactory`](HtmlFactory) |         |
 
 ### pseudoAfter
 
@@ -154,8 +153,7 @@ Insert ControlGroup-like [pseudo-element](Pseudo-element%20Options) after Contro
 
 | value                                   | comment |
 |-----------------------------------------|---------|
-| [`HtmlFactory`](HtmlFactory)            |         | 
-| `array` of [`HtmlFactory`](HtmlFactory) |         |
+| [`HtmlFactory`](HtmlFactory)            |         |
 
 ### htmlFactory
 

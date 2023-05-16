@@ -37,7 +37,7 @@ There are five levels of how everything could be set:
   - 44 new **options** on [Control](Control%20Options)
   
   None of them need to be remembered, there are [builders](Builders) for both components
-- You can use your **predefined options** and different instance of **wrappers** for some controls to automate some repetitive scenarios
+- You can use your **predefined options** and different instance of **wrappers** for some controls to [automate some repetitive scenarios](HtmlFactory)
 - You can [insert your own HTML](Inserting%20HTML) to the form
 
 
