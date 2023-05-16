@@ -45,6 +45,7 @@ Reference
    - [Description](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#description)
    - [Feedback](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback-messages)
 - [Options](Options)
+  - on [pseudo-element](Pseudo-element%20Options)
   - on [ControlGroup](ControlGroup%20Options)
     - [label](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#label)
     - [labelContainer](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#labelcontainer)
@@ -110,7 +111,7 @@ Reference
     - [pseudoAfter](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#pseudoafter)
     - [htmlFactory](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#htmlfactory)
     - [renderer](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#renderer)
-  - on [pseudo-element](Pseudo-element%20Options)
+
 
 
 
