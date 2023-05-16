@@ -5,5 +5,12 @@ Layouts created by the renderer you can explore in [layout and wrappers](https:/
 
 Input group is set by **option** [`inputGroup`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#inputgroup) on the control. 
 If the input group is set on some control, all following controls are automatically added to the same [input group wrapper](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#inputgroup). 
-You have to set / reset it on that following controls to change it. Input group is automatically ended at the end of the `ControlGroup` 
+ou have to set / reset it on that following controls to change it. Input group is automatically ended at the end of the `ControlGroup`, 
 or the form.
+
+There is special mode for input groups, `inputGroupSingleMode`. It is `false` by default, and everything works like described above. 
+By [constructor parameter `$inputGroupSingleMode`](Constructor), or by ControlGroup **option** [`inputGroupSingleMode`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#inputgroupsinglemode) 
+can be set to `true`. In that case, **new** input group starts automatically on every control. Meanings of values of option [`inputGroup` slightly changes](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#inputgroup).
+
+
+
