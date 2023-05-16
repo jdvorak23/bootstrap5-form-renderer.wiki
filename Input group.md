@@ -5,12 +5,31 @@ Layouts created by the renderer you can explore in [layout and wrappers](https:/
 
 Input group is set by **option** [`inputGroup`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#inputgroup) on the control. 
 If the input group is set on some control, all following controls are automatically added to the same [input group wrapper](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#inputgroup). 
-ou have to set / reset it on that following controls to change it. Input group is automatically ended at the end of the `ControlGroup`, 
+You have to end it or set a new one on that following controls to change. Input group is automatically ended at the end of the `ControlGroup`, 
 or the form.
 
 There is special mode for input groups, `inputGroupSingleMode`. It is `false` by default, and everything works like described above. 
 By [constructor parameter `$inputGroupSingleMode`](Constructor), or by ControlGroup **option** [`inputGroupSingleMode`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#inputgroupsinglemode) 
 can be set to `true`. In that case, **new** input group starts automatically on every control. Meanings of values of option [`inputGroup` slightly changes](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#inputgroup).
 
+Automatic rounding of proper corners of the controls [barely works](https://github.com/twbs/bootstrap/issues/25110) with simple layout, 
+with layout used by the renderer it simply not works. For base input groups, [Bootstrap's classes for rounding corners are automatically added](http://jan-dvorak.cz/person/form/responsive-input-group#javascript-to-round-corners), 
+you do not take care(*) about. If you want to use [responsive input group](http://jan-dvorak.cz/person/form/responsive-input-group), 
+there is (I think) no way to manage it by css, so the [javascript](https://github.com/jdvorak23/bootstrap5-form-renderer-web/blob/main/www/js/renderer.js) is 
+provided to handle it.
+
+(*) - do not forget - if you provide your [own label](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#label) or 
+[description](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#description), no classes are automatically added, 
+and you should add classes for rounding corners manually for that provided element, or use provided javascript.
+
+### Learning input group
+
+Input group is a big topic, there is a lot about it on wiki and tutorials. You can learn:
+
+- Input group basic in [chapter 4 of PersonForm tutorial](http://jan-dvorak.cz/person/form/input-group-basics)
+- Responsive input group in [chapter 5 of PersonForm tutorial](http://jan-dvorak.cz/person/form/responsive-input-group), with javascript use described
+- Wrappers for instant use of responsive input group in [chapter 6 of PersonForm tutorial](http://jan-dvorak.cz/person/form/own-wrappers)
+- `inputGroupSingleMode` used and explained in whole [InvoiceForm tutorial](jan-dvorak.cz/invoice/form/invoiceform)
+- 
 
 
