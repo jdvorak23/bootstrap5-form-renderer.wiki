@@ -26,13 +26,13 @@ Nette brings quite powerful workaround for client side validation. It creates `d
 control, where information about validation rules is stored. For javascript validation, there is [Nette's validation javascript](https://github.com/nette/forms/blob/master/src/assets/netteForms.js) provided. 
 It evaluates `data-nette-rules` attribute and other requirements, and could show error messages. It does all the hard 
 work, but then only simply shows alert with all error messages. In other words, concrete implementation of messages 
-displaying is up to us - by overloading `Nette.showFormErrors` method. I provide simple working [example javascript](https://github.com/jdvorak23/bootstrap5-form-renderer-web/blob/main/www/js/validation.js) for it.
+displaying is up to us - by overloading `Nette.showFormErrors` method. I provide [simple working javascript](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/assets/validation.js) for it.
 It works only if both mentioned constructor parameters are set to their default value.
 
 ### Quick setup
 
 Just let both mentioned constructor parameters on their defaults, attach [Nette's validation javascript](https://github.com/nette/forms/blob/master/src/assets/netteForms.js) and  
-[provided validation javascript](https://github.com/jdvorak23/bootstrap5-form-renderer-web/blob/main/www/js/validation.js). Client validation then should work.
+[provided validation javascript](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/assets/validation.js). Client validation then should work.
 
 ## How it works
 
@@ -49,7 +49,7 @@ containing feedback, having class `invalid-feedback` or `valid-feedback`. Then i
 There is [example with radios in Bootstrap 5 documentation](https://getbootstrap.com/docs/5.2/forms/validation/#supported-elements). 
 Two radios, each with its own parent `<div class="form-check">`. Validation feedback is simply inserted to the second one. 
 It works in this case, but... What if you want to use [inline radios](https://getbootstrap.com/docs/5.2/forms/checks-radios/#inline)? 
-This layout wouldn't work. There are more examples, one is described in tutorial - [input group validation problem](http://bootstrap5-form-renderer-web.xxx/person/form/input-groups-basics#personForm4_2).
+This layout wouldn't work. There are more examples, one is described in tutorial - [input group validation problem](http://jan-dvorak.cz/person/form/input-group-basics#input-group-validation-problem).
 
 **Bootstrap5FormRenderer** creates sometime more complex layouts for rendering controls. One of main reasons of this are 
 validation messages. The solution of previous problem is quite easy - we just need to propagate `is-invalid` or `is-valid` 
@@ -57,7 +57,7 @@ class to the element, which in our layout:
 - is sibling of validation element with `invalid-feedback` or `valid-feedback` class
 - and also is element, containing somewhere in its innerHTML the control itself with `is-invalid` or `is-valid` class
 
-By this, our feedback message would be properly displayed.
+**Bootstrap5FormRenderer** does this automatically for server side validation, **javascript** provided for client side validation handles it too.
 
 ### Server side validation and wrappers
 
@@ -65,10 +65,10 @@ Let's assume **client validation is off**. Form is sent to the server, and there
 
 **Controls with errors:**
 
-1. Every control **with** error on it will get a class from `$wrappers['error'][.control]` - (`is-invalid` by default)
-2. Element representing whole control of RadioList, CheckboxList or Checkbox (Checkbox only in input group) will get class `$wrappers['error'][.list]` - (`is-invalid` by default). If control element is set to `null` (wrapper is not generated), this class is properly propagated where needed - to child elements (list items wrappers)
-3. When there is input group, it needs to be on **parent** element. Parent element gets class from `$wrappers['error'][.parent]` - (`is-invalid` by default)
-4. Error message(s) are rendered to their container. they are [three different](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback-messages) and depend on scenario. All of them have class `invalid-feedback` by default
+1. Every control **with** error on it will get a class from `$wrappers['error'][.control]` - (`is-invalid` by **default**)
+2. Element representing whole control of RadioList, CheckboxList or Checkbox (Checkbox only in input group) will get class `$wrappers['error'][.list]` - (`is-invalid` by **default**). If control element is set to `null` (wrapper is not generated), this class is properly propagated where needed - to child elements (list items wrappers)
+3. When there is input group, it needs to be on **parent** element. Parent element gets class from `$wrappers['error'][.parent]` - (`is-invalid` by **default**)
+4. Error message(s) are rendered to their container. they are [three different](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback-messages) and depend on scenario. All of them have class `invalid-feedback` by **default**
 
 That is **Bootstrap5FormRenderer**'s solution, there is always `is-invalid` class where it is needed to show element with `invalid-feedback` class properly
 
@@ -82,22 +82,22 @@ If option `feedback` is **not set**, default message from `$wrappers['valid']['m
 If you set it to `''` empty string, no valid feedback message, nor any wrapper for it would be generated! 
 It's the way how to switch this valid feedback feature of. `is-valid` class is still appended to control and element, of course.
 
-1. Every control **without** error on it will get a class from `$wrappers['valid'][.control]` - (`is-valid` by default)
-2. Element representing whole control of RadioList, CheckboxList or Checkbox (Checkbox only in input group) will get class `$wrappers['valid'][.list]` - (`is-valid` by default). If control element is set to `null` (wrapper is not generated), this class is properly propagated where needed - to child elements (list items wrappers)
-3. When there is input group, it needs to be on **parent** element. Parent element gets class from `$wrappers['valid'][.parent]` - (`is-valid` by default)
-4. If there is some valid message, either from option `feedback`, either from `$wrappers['valid']['message']`, valid message is rendered to its containers. They are [three different](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback-messages) and depend on scenario. All of them have class `valid-feedback` by default
+1. Every control **without** error on it will get a class from `$wrappers['valid'][.control]` - (`is-valid` by **default**)
+2. Element representing whole control of RadioList, CheckboxList or Checkbox (Checkbox only in input group) will get class `$wrappers['valid'][.list]` - (`is-valid` by **default**). If control element is set to `null` (wrapper is not generated), this class is properly propagated where needed - to child elements (list items wrappers)
+3. When there is input group, it needs to be on **parent** element. Parent element gets class from `$wrappers['valid'][.parent]` - (`is-valid` by **default**)
+4. If there is some valid message, either from option `feedback`, either from `$wrappers['valid']['message']`, valid message is rendered to its containers. They are [three different](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#feedback-messages) and depend on scenario. All of them have class `valid-feedback` by **default**
 
 I kindly remind we were talking about scenario where **client validation is off**.
 
 ### Client side validation
 
-It is very simple. When constructor parameter `$clientValidation` is `true` (it is default value), containers for 
+It is very simple. When constructor parameter `$clientValidation` is `true` (it is **default** value), containers for 
 error messages and for valid feedback are always generated, even if form wasn't validated by the server. They are just 
-prepared for [javascript validation](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Validation#client-side-validation-and-javascript). The container (by default) have one of class `invalid-feedback` or `valid-feedback` - 
+prepared for [javascript validation](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Validation#client-side-validation-and-javascript). The container (by **default**) have one of class `invalid-feedback` or `valid-feedback` - 
 they aren't displayed, because there are no `is-invalid` or `is-valid` class on sibling yet.
 
 Error container is always generated with one empty item. Message is then inserted by javascript upon client validation. 
-Valid feedback is generated **already** with message (taken from option or default one as described above). In this case,  
+Valid feedback is generated **already** with message (taken from option or **default** one as described above). In this case,  
 container **will** be generated even if valid message is `''`.
 
 ## Errors on whole form
