@@ -114,4 +114,4 @@ There are no options connected, because this is per-form setup, you can change w
 
 ## Tutorial
 
-[Chapter 7 of PersonForm tutorial](http://jan-dvorak.cz/person/form/validation) is about validation
+[Chapter 7 of PersonForm tutorial](http://jan-dvorak.cz/person/form/validation) is about validation.
