@@ -129,15 +129,15 @@ $form['save']->
 ```
 IDE won't whisper even that.
 
-And it's why there are **builders**
+And it's why there are **builders**>
 
 ## Use of builders
 
 There are various builder classes:
-1. [`ControlDesigner`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/ControlDesigner.php) to build Options for one Control
-2. [`MultiControlDesigner`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/Multi/MultiControlDesigner.php) to build Options on more Controls all at once
-3. [`GroupDesigner`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/GroupDesigner.php) to build Options for ControlGroup
-4. [`PseudoDesigner`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/PseudoDesigner.php) to build Options for [pseudo-element](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Pseudo-element%20Options) (our HTML inserted to the form)
+1. [`ControlDesigner`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/ControlDesigner.php) to build [Options](Options) for one Control
+2. [`MultiControlDesigner`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/Multi/MultiControlDesigner.php) to build [Options](Options) on more Controls all at once
+3. [`GroupDesigner`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/GroupDesigner.php) to build [Options](Options) for ControlGroup
+4. [`PseudoDesigner`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/PseudoDesigner.php) to build [Options](Options) for [pseudo-element](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Pseudo-element%20Options) (our HTML inserted to the form)
 
 The point of using them is that **every possible option has its method, IDE will whisper you...**. If you 
 are not sure, there is always comment for builder method. It describes itself, describes wrapper connected to the option 
@@ -264,7 +264,7 @@ $design->all('Login', ['radio', TextInput::class, 'button'])->...
 
 **`$notOfTypesOrClasses`**
 
-Filters selected controls by `type`, and / or full class name. Controls of one of that provided are filtered and not selected.
+Filters selected controls by `type`, and / or full class name. Controls of one of that provided are filtered and **not** selected.
 
 Very same like previous parameter.
 
@@ -317,5 +317,5 @@ There are more tutorials on this website, builders are used everywhere, more inf
 
 - Above-mentioned [simple LoginForm](http://jan-dvorak.cz/login/form/base-form)
 - [Chapter 2.4 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/grids-and-options#designer) introduces `Designer` and then is used in whole rest tutorial
-- [Chapter 8 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/predefined-options) describes how to use `Designer` to predefine `Options` for `htmlFactory`
+- [Chapter 8 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/predefined-options) describes how to use `Designer` to predefine [Options](Options) for [HtmlFactory](HtmlFactory)
 - [Chapter 9 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/inserting-html) describes how to use `Designer` to define [pseudo-element](Pseudo-element%20Options)
