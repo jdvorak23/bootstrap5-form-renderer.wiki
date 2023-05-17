@@ -2,7 +2,7 @@ Welcome to the Bootstrap5FormRenderer wiki!
 
 ## Introduction
 
-Bootstrap5FormRenderer was written with purpose to quickly make well-looking Bootstrap5 forms 
+**Bootstrap5FormRenderer** was written with purpose to quickly make well-looking Bootstrap5 forms 
 **as fast and easy as possible**, without a need of manual template rendering.
 
 Do you sometimes need to write a template for form only because you want it in grid, or add some 
@@ -46,3 +46,7 @@ There are five levels of how everything could be set:
 Easiest way to start is with tutorial. To start produce simple, but nice forms, you need to read only 
 [first three chapters of base tutorial](http://jan-dvorak.cz/person/form/factory) and then [setup javascript for 
 client side validation](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Validation#quick-setup)
+
+### Note
+
+**Bootstrap5FormRenderer** works only with controls based on [Nette's BaseControl](https://api.nette.org/forms/master/Nette/Forms/Controls/BaseControl.html).

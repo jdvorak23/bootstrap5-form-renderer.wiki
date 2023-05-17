@@ -162,7 +162,7 @@ With `MultiControlDesigner` you can choose more controls and apply the same desi
 
 ### Designer
 
-You don't need to instantiate above classes. There is class `Jdvorak23\Bootstrap5FormRenderer\Designers\Designer` which does 
+You don't need to instantiate above classes. There is class [`Designer`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/Designer.php) which does 
 all the work. Let's show an example of use in our LoginForm:
 
 ```php 
@@ -190,6 +190,49 @@ $design = new Designer($form);
 ```
 
 `Designer` have these methods:
+
+### `__invoke()`
+
+Used in most cases. You select **one or more controls** you want to design, and then design them all at once. 
+You select controls by their **name**. If you want to select more of them, just divide them by a `space`:
+```php
+$design('email password save')->...
+```
+If you have [Container](https://doc.nette.org/en/forms/controls#toc-addcontainer) in form, 
+you must provide **full name**, e.g. with container `$person`, and name of control `my_control`:
+```php
+$design('person-my_control')->...
+```
+You can also provide instance of control itself (only one). 
+If you only need to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options), leave it default (`null`). 
+
+### `group()`
+
+Used to select **one ControlGroup** and then design its options. You select ControlGroup by:
+
+- **caption** you provided - `string`
+- If same **caption** already exists, or if it is not scalar, Nette saves it with automatic indexed key, you can provide it - `int`
+- You can provide ControlGroup instance itself - `ControlGroup`
+- If you only need to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options), leave it default - `null`
+
+example:
+```php
+$design->group('Login')->...
+```
+
+### `all()`
+
+Used to select **more controls**. It never selects `hidden` controls. It has three parameters:
+
+**`$onlyOfGroup`**
+
+| value    | comment                                                                |
+|----------|------------------------------------------------------------------------|
+| `null`   | Default. No ControlGroup chosen, **all** controls in the form selected |
+| `string` | `$caption` of ControlGroup, all controls of that ControlGroup selected |
+| `int`    | Key of ControlGroup (described                                         |
+
+
 1. `__invoke()` used in most cases. You select **one or more Controls** you want to design, and then design them all at once. You select controls by their **name**. If you want to select more of them, just divide them by a space, e.g. `$design('email password save')`. If you only need to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options), leave it default (`null`). If you have [Container](https://doc.nette.org/en/forms/controls#toc-addcontainer) in form, you must provide **full name**, e.g. with container `$person`, name of control is `person-my_control`
 2. `group()` used to select **one ControlGroup** and then design its options. If you only need to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options), leave it default (`null`)
 3. `all()` used to select **more Controls**. It never selects `hidden` controls. It has three parameters
