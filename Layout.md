@@ -6,7 +6,7 @@ in **left top corner (green)**, defining position in [$wrappers](Wrappers) array
 `$wrappers['form']['container']`.
 
 In **top right corner (red)** there is [option](Options) connected to this wrapper.
-In [top](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#top-part) wrappers there are **options** for ControlGroup, 
+In [top](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#top-part) wrappers, there are **options** for ControlGroup, 
 In [group and grid](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Layout#group-and-grid-part) wrappers there 
 are **options** for both, with border line on `'group col'` wrapper. All next pictures are with **options** on control.
 
@@ -29,8 +29,9 @@ rendered in same way as those in **ControlGroup**. **Only difference** is that t
 ## Group and grid Part
 
 There are two independent grid systems. You can use none, one or both. First is **group level** grid. For whole form,
-you can turn it on by constructor parameter **$rows**=**true**, or you can set it specifically for some **ControlGroup**
-by option **'row'**. Default wrapper is defined in **'group row'**, default wrapper for every item is **'group col'**.
+you can turn it on by constructor parameter `$rows = true`, or you can set it specifically for some **ControlGroup**
+by option [row](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#row). 
+Default wrapper is defined in **'group row'**, default wrapper for every item is **'group col'**.
 
 The second grid is **control level**, started by option **'row'** on any control. Default wrapper is **'controls row'**,
 default wrapper for every item is **'controls col'**.
