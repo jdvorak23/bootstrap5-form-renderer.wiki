@@ -29,27 +29,27 @@ rendered in same way as those in **ControlGroup**. **Only difference** is that t
 ## Group and grid Part
 
 There are two independent grid systems. You can use none, one or both. First is **group level** grid. For whole form,
-you can turn it on by constructor parameter `$rows = true`, or you can set it specifically for some **ControlGroup**
+you can turn it on by [constructor parameter](Constructor) `$rows = true`, or you can set it specifically for some **ControlGroup**
 by option [row](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#row). 
 Default wrapper is defined in **'group row'**, default wrapper for every item is **'group col'**.
 
-The second grid is **control level**, started by option **'row'** on any control. Default wrapper is **'controls row'**,
-default wrapper for every item is **'controls col'**.
+The second grid is **control level**, started by option [row](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#row) 
+on any control. Default wrapper is **'controls row'**, default wrapper for every item is **'controls col'**.
 
-**One Item** in the picture is representing **one control**. There is **group level** grid in group. **Item 2** and **Item 3** are
-also in **control level** grid:
+**One Item** in the picture is representing one control, or control-like [pseudo-element](Pseudo-element%20Options). 
+There is **group level** grid in group. **Item 2** and **Item 3** are also in **control level** grid:
 
 ![Group and grid structure](GridWrappers.jpg)
 
-There are also two more wrappers in **$wrappers['controls']**. **'controls inputGroup'** could be defined on controls, grouping
+There are also two more wrappers in `$wrappers['controls']`. **'controls inputGroup'** could be defined on controls, grouping
 controls in Bootstrap 5 [input group](https://getbootstrap.com/docs/5.2/forms/input-group/). Buttons, which are not
 in input group, and are defined one-by-one, are automatically added to the wrapper **'controls buttons'**. Is's similar
 how DefaultFormRenderer does.
 
 ## Control part
 
-There are up to four ways, how **item** representing **control** could be rendered. If control is in **input group**,
-it is rendered differently as if it's not. Also, if **floating label** is on, there are different layouts, if the
+There are up to four ways, how **item** representing **control** could be rendered. If control is in [input group](Input%20group),
+it is rendered differently as if it's not. Also, if [floating label](Floating%20Labels) is on, there are different layouts, if the
 control supports it.
 
 Biggest difference is in **input group**. Items in it needs one more wrapper, so it is more complex. Basically, if we
@@ -57,14 +57,14 @@ omit label, description and validation messages, layout for control in **input g
 
 ![Input group layout](InputGroupWrappers.jpg)
 
-That means, if a control is in **input group**, its **parent** wrapper is one of **$wrappers['inputGroup']['container']**,
-and parent wrapper is in other wrapper, one of **$wrappers['inputGroup']['wrapper']**.
+That means, if a control is in **input group**, its **parent** wrapper is one of `$wrappers['inputGroup']['container']`,
+and parent wrapper is in other wrapper, one of `$wrappers['inputGroup']['wrapper']`.
 
 If a control is **not** in input group:
 
 ![Standard layout](StandardWrappers.jpg)
 
-If control is **not** in input group, it has only **parent** and it is one of **$wrappers['container']**.
+If control is **not** in input group, it has only [parent](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#parent) and it is one of `$wrappers['container']`.
 
 Also, different controls have different layouts, e.g. button is something completely different from RadioList. There
 are five classes for rendering different controls. On next lines is described every descendant of [BaseControl](https://api.nette.org/forms/master/Nette/Forms/Controls/BaseControl.html)
