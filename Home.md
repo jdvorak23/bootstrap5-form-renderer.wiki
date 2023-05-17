@@ -43,4 +43,5 @@ There are five levels of how everything could be set:
 ## Quick start
 
 Easiest way to start is with tutorial. To start produce simple, but nice forms, you need to read only 
-[first three chapters of base tutorial](http://jan-dvorak.cz/person/form/factory)
+[first three chapters of base tutorial](http://jan-dvorak.cz/person/form/factory) and then [setup javascript for 
+client side validation](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Validation#quick-setup)
