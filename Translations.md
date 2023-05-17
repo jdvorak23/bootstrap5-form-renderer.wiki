@@ -3,4 +3,8 @@ Translations are made same way like in [DefaultFormRenderer](https://doc.nette.o
 Every  label's **caption** (control and group), **description** (control and group) and **validation message** (errors 
 on control and whole form, valid feedback message on control) are translated when translator is provided to the [Form or controls](https://doc.nette.org/en/forms/rendering#toc-translating).
 Translating is only possible if these variables are provided as a **text**. If [HtmlStringable](https://doc.nette.org/en/utils/html-elements#toc-htmlstringable) 
-is provided, nothing could be translated.
+is provided, it is not automatically translated.
+
+### Tutorial
+
+There is [chapter 10 of PersonForm tutorial](http://jan-dvorak.cz/person/form/translations) with simple translation example.

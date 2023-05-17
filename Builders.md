@@ -133,11 +133,11 @@ And it's why there are **builders**
 
 ## Use of builders
 
-There are four builder classes:
-1. `ControlDesigner` to build options for one Control
-2. `MultiControlDesigner` to build options on more Controls all at once
-3. `GroupDesigner` to build options for ControlGroup
-4. `PseudoDesigner` to build options for pseudo-element (our HTML inserted to the form)
+There are various builder classes:
+1. [`ControlDesigner`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/ControlDesigner.php) to build Options for one Control
+2. [`MultiControlDesigner`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/Multi/MultiControlDesigner.php) to build Options on more Controls all at once
+3. [`GroupDesigner`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/GroupDesigner.php) to build Options for ControlGroup
+4. [`PseudoDesigner`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/PseudoDesigner.php) to build Options for [pseudo-element](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Pseudo-element%20Options) (our HTML inserted to the form)
 
 The point of using them is that **every possible option has its method, IDE will whisper you...**. If you 
 are not sure, there is always comment for builder method. It describes itself, describes wrapper connected to the option 
