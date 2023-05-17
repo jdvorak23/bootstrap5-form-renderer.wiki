@@ -148,9 +148,8 @@ $this->label = Html::el('label');
 ```
 Real **label** will be then **container** (wrapper) for anything in **caption**.
 
-If you set this ($label or $caption) parameter to **null** or **false**, DefaultFormRenderer will always render empty label tag. 
-Only for [Button](https://api.nette.org/forms/master/Nette/Forms/Controls/Button.html) and its descendants is label always omitted. 
-It is because you set **caption** to **null** or **false**, not label itself.
+If you set this ($label or $caption) parameter to **null** or **false**, DefaultFormRenderer will always render empty label tag.
+It is because you set **caption** to **null** or **false**, not label itself! Only for [Button](https://api.nette.org/forms/master/Nette/Forms/Controls/Button.html) and its descendants is label always omitted.
 
 **Bootstrap5FormRenderer** works differently. If you set this ($label or $caption) parameter to **null** or **false**,
 the whole label will be omitted.
@@ -167,7 +166,7 @@ If you set it as **text**, the layout will be (again different for input group y
 
 ![Description layout](DescriptionWrappers.jpg)
 
-**$wrappers['description']['container']** is set to **null** by default, this one is just prepared for some specific needs.
+`$wrappers['description']['container']` is set to `null` by default, this one is just prepared for some specific needs.
 
 ## Feedback messages
 
