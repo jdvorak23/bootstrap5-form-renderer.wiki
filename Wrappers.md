@@ -1,20 +1,20 @@
-There is very similar **$wrappers** array like in Nette's [DefaultFormRenderer](https://doc.nette.org/en/forms/rendering#toc-renderer). 
-It is located in class **Jdvorak23\Bootstrap5FormRenderer\Wrappers**. It defines all default wrappers, classes, styles or content. 
+There is very similar `$wrappers` array like in Nette's [DefaultFormRenderer](https://doc.nette.org/en/forms/rendering#toc-renderer). 
+It is located in class [Wrappers](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Wrappers.php). It defines all default wrappers, classes, styles or content. 
 Everything is prepared for **Bootstrap 5**. It implements ArrayAccess, you can work with it as usually:
 
 ```php
 $renderer->wrappers['x']['y'] = 'div class="my-class"';
 ```
 
-**$wrappers['form']** and **$wrappers['hidden']** are used once per form, so they are only setupable through changing 
+`$wrappers['form']` and `$wrappers['hidden']` are used once per form, so they are only setupable through changing 
 their value. **All other wrappers and classes can be individually set through some option on group or control!**
 
-
+Wrappers and options connected to it [are on Layout page](Layout).
 
 ## Own Wrappers
 
 Setting up wrappers like `$renderer->wrappers['x']['y']=...` is good for different setup for one form. If you need your own setup for whole project, 
-just inherit `Wrappers` class, copy-paste **$wrappers** array to overload, and start make your changes to that array directly, 
+just inherit `Wrappers` class, copy-paste `$wrappers` array to overload, and start make your changes to that array directly, 
 or define your own Nette's [Html](https://doc.nette.org/en/utils/html-elements) as a wrapper:
 
 ```php
@@ -44,8 +44,8 @@ $form->setRenderer($renderer);
 ## Meanings and types of values
 
 There are four meanings of values in **$wrappers** array. There are few **content** ones - mainly automatically added 
-affixes to label and description (like in DefaultFormRenderer), and default valid message. There are also three **styles** 
-defined, they are needed to work without own css. How to [get rid of styles described here](css).
+affixes to label and description (like in DefaultFormRenderer), and [default valid message](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Validation#server-side-validation-and-wrappers). 
+There are also three **styles** defined, they are needed to work without own css. How to [get rid of styles described here](css).
 
 Most of the values are used for defining **wrappers** and **classes**. You can easily recognize which is which - 
 **classes always starts with `.`** :
@@ -55,7 +55,7 @@ $wrappers['control']['.text'] = 'form-control my-class1 my-class2'; // This is a
 $wrappers['group']['row'] = 'div class="row mb-2"'; // This is a wrapper
 ```
 
-Not only wrappers, also all options, which set classes, always begin with `.`
+Not only wrappers, also all [options](Options), which set classes, always begin with `.`
 
 **When you set classes in $wrappers or through some option, you can always also subtract a class, by adding `!` before
  class**:
