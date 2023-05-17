@@ -57,8 +57,8 @@ omit label, description and validation messages, layout for control in **input g
 
 ![Input group layout](InputGroupWrappers.jpg)
 
-That means, if a control is in **input group**, its **parent** wrapper is one of `$wrappers['inputGroup']['container']`,
-and parent wrapper is in other wrapper, one of `$wrappers['inputGroup']['wrapper']`.
+That means, if a control is in **input group**, its [parent](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#parent) 
+wrapper is one of `$wrappers['inputGroup']['container']`, and parent wrapper is in other wrapper, one of `$wrappers['inputGroup']['wrapper']`.
 
 If a control is **not** in input group:
 
@@ -75,7 +75,7 @@ and its layouts:
 These layouts are for all Nette's [Button](https://api.nette.org/forms/master/Nette/Forms/Controls/Button.html)s.
 Button is simple and specific. It has no validation messages, and also it doesn't have a label. If there are more
 buttons one-by-one, and they are **not** in input group, they are automatically added to the specific wrapper,
-**'controls buttons'** to group them. This can be set differently.
+**'controls buttons'** to group them. This can be set differently by option [buttonGroup](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#buttongroup).
 
 ![Button layout](ButtonWrappers.jpg)
 
