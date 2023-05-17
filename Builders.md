@@ -125,7 +125,7 @@ $form->getGroup('...')->
 ```
 IDE at least whispers you `setOption()` method. If you do
 ```php 
-$form['...']->
+$form['save']->
 ```
 IDE won't whisper even that.
 

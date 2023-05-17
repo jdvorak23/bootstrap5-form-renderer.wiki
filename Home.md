@@ -33,11 +33,14 @@ There are five levels of how everything could be set:
 - [5 settings in constructor](Constructor), changing behaviour for whole form
 - [**$wrappers** array](Wrappers), where default wrappers can be adjusted. It has much more values against [DefaultFormRenderer](https://doc.nette.org/en/forms/rendering#toc-renderer)
 - There are already some **options** processed by [DefaultFormRenderer](https://doc.nette.org/en/forms/rendering#toc-renderer). **Bootstrap5FormRenderer** preserves most of them and process:
-  - 13 new **options** on [ControlGroup](ControlGroup%20Options), supports all 5 previously defined by DefaultFormRenderer 
-  - 44 new **options** on [Control](Control%20Options)
+  - 14 new **options** on [ControlGroup](ControlGroup%20Options), supports all 5 previously defined by DefaultFormRenderer 
+  - 44 **options** on [Control](Control%20Options)
   
   None of them need to be remembered, there are [builders](Builders) for both components
 - You can use your **predefined options** and different instance of **wrappers** for some controls to [automate some repetitive scenarios](HtmlFactory)
 - You can [insert your own HTML](Inserting%20HTML) to the form
 
+## Quick start
 
+Easiest way to start is with tutorial. To start produce simple, but nice forms, you need to read only 
+[first three chapters of base tutorial](http://jan-dvorak.cz/person/form/factory)
