@@ -11,7 +11,7 @@ In [group and grid](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/L
 are **options** for both, with border line on `'group col'` wrapper. All next pictures are with **options** on control.
 
 Every **option** for **wrapper** (the red right corner) has also its **class** option - for wrapper option `parent`, 
-there is always also option `.parent`, starts with `.` - it is used for [add (or subtract)](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Wrappers#meanings-and-types-of-values) 
+there is always also option `.parent`, starts with `.` - it is used for [add (or subtract)](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class) 
 classes to used wrapper. Occasionally it has different name, then it is listed. 
 
 

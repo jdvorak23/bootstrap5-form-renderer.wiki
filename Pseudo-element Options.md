@@ -34,7 +34,7 @@ and [`pseudoBefore`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/
 [`pseudoAfter`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#pseudoafter) options on Control. 
 It can be one instance of `HtmlFactory`, or, on controls, array of them.
 
-It is better to use builder for it. It adds it automatically to the array (on Control):
+It is better to use builder for it. It adds it automatically to the array (on control):
 ```php 
 $design('my_control')->insertHtmlBefore($elementFactory1)
     ->insertHtmlBefore($elementFactory2)
@@ -47,7 +47,7 @@ $design('my_control')->insertHtmlBefore($elementFactory1)
 
 ## Options for pseudo-elements
 
-Option `content` is only usable also for ControlGroup, rest are only usable for Controls
+Option `content` is only usable also for ControlGroup, rest are only usable for controls
 
 ### content
 
@@ -66,7 +66,7 @@ you have to set its option `type` to `'button'`.
 
 ### others
 
-Some others also influences Control, but they are same with same [reference as for control](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options), so there are only links:
+Some others also influences control, but they are same with same [reference as for control](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options), so there are only links:
 
 - [`groupCol`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#groupcol)
 - [`.groupCol`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#groupcol-1)
