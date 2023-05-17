@@ -112,3 +112,6 @@ These form errors are generated to layout as [described here](https://github.com
 `$wrappers['form']['errorItem']` wrapper, and they are all inserted into `$wrappers['form']['errorContainer']` wrapper. 
 There are no options connected, because this is per-form setup, you can change wrappers for each form, if needed.
 
+## Tutorial
+
+[Chapter 7 of PersonForm tutorial](http://jan-dvorak.cz/person/form/validation) is about validation
