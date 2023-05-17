@@ -17,7 +17,7 @@ like both grid systems are **in** ControlGroup, so ControlGroup-like pseudo-elem
 you need set is **content** - desired Html to insert, and set up [before](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#pseudobefore) / [after](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/ControlGroup%20Options#pseudoafter) real ControlGroup it should be rendered.
 
 If you want to insert Html somewhere around control, it's a little more complicated. If there are wrappers like grid's 
-**rows** and **columns**, **input group** or **button group**, you must specify where to insert. You have to create Control-like pseudo-element, 
+**rows** and **columns**, **input group** or **button group**, you must specify where to insert. You have to create Control-like [pseudo-element](Pseudo-element%20Options), 
 and sets its [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Pseudo-element%20Options#options-for-pseudo-elements) and / or its 
 [Wrappers](Wrappers). Then you insert it [before](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#pseudobefore) / [after](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#pseudoafter) some real Control, and it will be rendered just like any other 
 real Control to the wrappers **mentioned above**.

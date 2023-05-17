@@ -15,7 +15,7 @@ can be set to `true`. In that case, **new** input group starts automatically on 
 Automatic rounding of proper corners of the controls [barely works](https://github.com/twbs/bootstrap/issues/25110) with simple layout, 
 with layout used by the renderer it simply not works. For base input groups, [Bootstrap's classes for rounding corners are automatically added](http://jan-dvorak.cz/person/form/responsive-input-group#javascript-to-round-corners), 
 you do not take care(*) about. If you want to use [responsive input group](http://jan-dvorak.cz/person/form/responsive-input-group), 
-there is (I think) no way to manage it by css, so the [javascript](https://github.com/jdvorak23/bootstrap5-form-renderer-web/blob/main/www/js/renderer.js) is 
+there is (I think) no way to manage it by css, so the [javascript](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/assets/renderer.js) is 
 provided to handle it.
 
 (*) - do not forget - if you provide your [own label](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#label) or 

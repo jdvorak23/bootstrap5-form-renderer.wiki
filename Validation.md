@@ -11,12 +11,14 @@ There are two **constructor parameters** influencing client side validation:
 | `true`   | Is **default**. Layout of wrappers for validation messages is always generated, thus everything is prepared for client side javascript validation                                         |
 | `false`  | Layout of wrappers for validation messages is generated **only** if there is server side validation **and** some message is send by server. Use when you won't use client side validation |
 
+It can be changed on every control differently, by option [`clientValidation`](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Control%20Options#clientvalidation)
+
 `$novalidate`
 
-| value   | comment                                                                                                                                                                                                    |
-|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `true`  | Sets form attribute `novalidate="novalidate"`, built-in or javascript validation is off. Use when you won't use client side validation                                                                     |
-| `false` | Is **default**. Form is checked either by [browser built-in validation](https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation#using_built-in_form_validation), or by javascript if provided |
+| value   | comment                                                                                                                                                                                                                                                                                          |
+|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `true`  | Sets form attribute `novalidate="novalidate"`, built-in or javascript validation is off. Use when you won't use client side validation                                                                                                                                                           |
+| `false` | Is **default**. Form is checked either by [browser built-in validation](https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation#using_built-in_form_validation), or by [javascript](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Validation#quick-setup), if provided |
 
 ## Client side validation and javascript
 
