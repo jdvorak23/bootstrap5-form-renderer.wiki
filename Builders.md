@@ -160,7 +160,12 @@ are not sure, there is always comment for builder method. It describes itself, d
 
 With `MultiControlDesigner` you can choose more controls and apply the same design on them, so you save duplicate lines of code.
 
-### Designer
+### Use builder to build Options
+
+You can use any of single builders to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options) and
+use it for [HtmlFactory](HtmlFactory).
+
+## Designer
 
 You don't need to instantiate above classes. There is class [`Designer`](https://github.com/jdvorak23/bootstrap5-form-renderer/blob/master/src/Designers/Designer.php) which does 
 all the work. Let's show an example of use in our LoginForm:
@@ -226,22 +231,78 @@ Used to select **more controls**. It never selects `hidden` controls. It has thr
 
 **`$onlyOfGroup`**
 
-| value    | comment                                                                |
-|----------|------------------------------------------------------------------------|
-| `null`   | Default. No ControlGroup chosen, **all** controls in the form selected |
-| `string` | `$caption` of ControlGroup, all controls of that ControlGroup selected |
-| `int`    | Key of ControlGroup (described                                         |
+| value    | comment                                                                                          |
+|----------|--------------------------------------------------------------------------------------------------|
+| `null`   | Default. No ControlGroup chosen, **all** controls in the form selected                           |
+| `string` | `$caption` of ControlGroup, all controls of that ControlGroup selected                           |
+| `int`    | [Key](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Builders#group) of ControlGroup |
 
+**`$onlyOfTypesOrClasses`**
 
-1. `__invoke()` used in most cases. You select **one or more Controls** you want to design, and then design them all at once. You select controls by their **name**. If you want to select more of them, just divide them by a space, e.g. `$design('email password save')`. If you only need to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options), leave it default (`null`). If you have [Container](https://doc.nette.org/en/forms/controls#toc-addcontainer) in form, you must provide **full name**, e.g. with container `$person`, name of control is `person-my_control`
-2. `group()` used to select **one ControlGroup** and then design its options. If you only need to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options), leave it default (`null`)
-3. `all()` used to select **more Controls**. It never selects `hidden` controls. It has three parameters
-   - `$onlyOfGroup` - controls only from given group. If `null` all controls in form are selected
-   - `$onlyOfHtmlTypes` - controls only of some type are selected. Can be more, divided by space. If `null`, no filter applied
-   - `$notOfHtmlTypes` - controls only of not being some type are selected. Can be more, divided by space.  If `null`, no filter applied
-4. `pseudo()` used to start build pseudo-element
+Filters selected controls by `type`, and / or full class name. Only controls of one of that provided are selected.
 
-To provide one more example, let's assume we want to use larger fields, we would use 
+You can provide `type` from option `type` on control. It's automatically added by Nette when control is created. 
+You can [explore them in Nette control classes constructors](https://github.com/nette/forms/tree/master/src/Forms/Controls).
+
+Or, you can provide full name of the class of the control.
+
+You can mix these together.
+
+| value    | comment                                               |
+|----------|-------------------------------------------------------|
+| `null`   | Default. This filter is not applied                   |
+| `string` | One or more `type` or `className`, divided by `space` |
+| `array`  | One or more `type` or `className` in the array        |
+
+examples:
+```php
+$design->all(null, 'button')->...
+$design->all(null, ['radio button'])->...
+$design->all(null, TextArea::class)->...
+$design->all('Login', ['radio', TextInput::class, 'button'])->...
+```
+
+**`$notOfTypesOrClasses`**
+
+Filters selected controls by `type`, and / or full class name. Controls of one of that provided are filtered and not selected.
+
+Very same like previous parameter.
+
+| value    | comment                                               |
+|----------|-------------------------------------------------------|
+| `null`   | Default. This filter is not applied                   |
+| `string` | One or more `type` or `className`, divided by `space` |
+| `array`  | One or more `type` or `className` in the array        |
+
+### static methods
+
+It's just syntactic sugar for instantiating void builder classes to build [Options](Options) for [HtmlFactory](HtmlFactory).
+
+- `static control()` returns new `ControlDesigner`
+- `static forGroup()` returns new `GroupDesigner`
+- `static pseudo()` returns new `PseudoDesigner`
+
+Example and explanation why this implemented
+
+```php 
+return new HtmlFactory(
+   (new ControlDesigner())->setGrid(false)
+       ->setParentClasses('d-flex flex-column h-100')
+       ->setControlClasses('flex-grow-1 textarea-default-height')
+       ->setInputGroup(false)
+);
+// So you can do:
+return new HtmlFactory(
+   Designer::control()->setGrid(false)
+       ->setParentClasses('d-flex flex-column h-100')
+       ->setControlClasses('flex-grow-1 textarea-default-height')
+       ->setInputGroup(false)
+);
+```
+
+---
+
+To provide one more example in our LoginForm, let's assume we want to use larger fields, we would use 
 [`form-control-lg`](https://getbootstrap.com/docs/5.2/forms/form-control/#sizing):
 
 ```php 
@@ -252,14 +313,9 @@ $design->all()->setControlClasses('form-control-lg');
 
 There are more tutorials on this website, builders are used everywhere, more info mainly in [PersonForm tutorial](http://jan-dvorak.cz/person/form/grids-and-options#designer)
 
-### Use builder to build Options
-
-You can use any of single builders to build [Options](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Options#class-options) and 
-use it for [HtmlFactory](HtmlFactory)
-
 ## Tutorials
 
-- Above-mentioned [simple LoginForm](http://bootstrap5-form-renderer-web.xxx/login/form/base-form)
-- [Chapter 2.4 of PersonFrom tutorial](http://bootstrap5-form-renderer-web.xxx/person/form/grids-and-options#designer) introduces `Designer` and then is used in whole rest tutorial
+- Above-mentioned [simple LoginForm](http://jan-dvorak.cz/login/form/base-form)
+- [Chapter 2.4 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/grids-and-options#designer) introduces `Designer` and then is used in whole rest tutorial
 - [Chapter 8 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/predefined-options) describes how to use `Designer` to predefine `Options` for `htmlFactory`
 - [Chapter 9 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/inserting-html) describes how to use `Designer` to define [pseudo-element](Pseudo-element%20Options)
