@@ -242,7 +242,7 @@ Used to select **more controls**. It never selects `hidden` controls. It has thr
 Filters selected controls by `type`, and / or full class name. Only controls of one of that provided are selected.
 
 You can provide `type` from option `type` on control. It's automatically added by Nette when control is created. 
-You can [explore them in Nette control classes constructors](https://github.com/nette/forms/tree/master/src/Forms/Controls).
+You can [explore them in inheritance tree](https://github.com/jdvorak23/bootstrap5-form-renderer-web/blob/main/app/Nette%20Forms%20Controls%20tree.txt).
 
 Or, you can provide full name of the class of the control.
 
@@ -298,6 +298,14 @@ return new HtmlFactory(
        ->setControlClasses('flex-grow-1 textarea-default-height')
        ->setInputGroup(false)
 );
+```
+
+You can also provide `Options` as a optional parameter, and then your set-up is made to that provided `Options`. 
+Example use - if you want to set ControlGroup options on controls, which are not in ControlGroup. Renderer has 
+this `Options` in property `$defaultGroupOptions`. You can define them:
+```php
+Designer::forGroup($renderer->defaultGroupOptions)
+    ->setColumn('div class="col-12"');
 ```
 
 ---
