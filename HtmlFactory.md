@@ -38,5 +38,5 @@ it's done automatically by the renderer.
 Or you can create [pseudo-element](Pseudo-element%20Options) for inserting own Html into the form, it is also represented by `htmlFactory`.
 
 ### Tutorial
-- [Chapter 8 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/predefined-options) describes how to use `HtmlFactory` to predefine [Options](Options) or use own [Wrappers](Wrappers)
-- [Chapter 9 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/inserting-html) describes how to use `HtmlFactory` for inserting own HTML
+- [Chapter 8 of PersonFrom tutorial](http://bootstrap-5-form-renderer.cz/person/form/predefined-options) describes how to use `HtmlFactory` to predefine [Options](Options) or use own [Wrappers](Wrappers)
+- [Chapter 9 of PersonFrom tutorial](http://bootstrap-5-form-renderer.cz/person/form/inserting-html) describes how to use `HtmlFactory` for inserting own HTML

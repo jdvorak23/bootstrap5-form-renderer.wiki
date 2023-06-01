@@ -1,7 +1,7 @@
-There are tutorials on [external web](http://jan-dvorak.cz).
+There are tutorials on [external web](http://bootstrap-5-form-renderer.cz).
 
 It involves:
-- [PersonForm tutorial](http://jan-dvorak.cz/person/form/) to learn basics and semi-advanced features
-- [InvoiceForm tutorial](http://jan-dvorak.cz/invoice/form/) to learn some advaced features
-- [LoginForm tutorial](http://jan-dvorak.cz/login/form/) intended to by a guide for [Builders wiki page](Builders)
-- [BookingForm use case](http://jan-dvorak.cz/booking/form/) as a supplement to PersonForm tutorial
+- [PersonForm tutorial](http://bootstrap-5-form-renderer.cz/person/form/) to learn basics and semi-advanced features
+- [InvoiceForm tutorial](http://bootstrap-5-form-renderer.cz/invoice/form/) to learn some advaced features
+- [LoginForm tutorial](http://bootstrap-5-form-renderer.cz/login/form/) intended to by a guide for [Builders wiki page](Builders)
+- [BookingForm use case](http://bootstrap-5-form-renderer.cz/booking/form/) as a supplement to PersonForm tutorial

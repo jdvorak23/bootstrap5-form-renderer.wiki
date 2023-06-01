@@ -7,5 +7,5 @@ is provided, it is not automatically translated.
 
 ### Tutorial
 
-There is [chapter 10 of PersonForm tutorial](http://jan-dvorak.cz/person/form/translations) with simple translation example 
+There is [chapter 10 of PersonForm tutorial](http://bootstrap-5-form-renderer.cz/person/form/translations) with simple translation example 
 and how to handle translation in [HtmlStringable](https://doc.nette.org/en/utils/html-elements#toc-htmlstringable) description. 

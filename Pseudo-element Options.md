@@ -43,7 +43,7 @@ $design('my_control')->insertHtmlBefore($elementFactory1)
 
 ### Tutorial
 
-[Chapter 9 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/inserting-html) is about inserting HTML and pseudo-elements.
+[Chapter 9 of PersonFrom tutorial](http://bootstrap-5-form-renderer.cz/person/form/inserting-html) is about inserting HTML and pseudo-elements.
 
 ## Options for pseudo-elements
 

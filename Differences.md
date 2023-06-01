@@ -1,4 +1,0 @@
--  Container for Lists
--  Options `nextTo`, `class`
--  Label
-- 

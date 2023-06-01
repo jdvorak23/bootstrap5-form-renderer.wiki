@@ -1,7 +1,7 @@
 There are tons of [options](Options) you can make design with. Some of them are useful rarely, but still it 
 would be a lot to remember.
 
-All example forms from this chapter you can find in [short tutorial](http://jan-dvorak.cz/login/form/base-form).
+All example forms from this chapter you can find in [short tutorial](http://bootstrap-5-form-renderer.cz/login/form/base-form).
 
 Let's make simple example with login form.
 
@@ -319,11 +319,11 @@ $design('email password')->setControlClasses('form-control-lg');
 $design->all()->setControlClasses('form-control-lg');
 ```
 
-There are more tutorials on this website, builders are used everywhere, more info mainly in [PersonForm tutorial](http://jan-dvorak.cz/person/form/grids-and-options#designer)
+There are more tutorials on this website, builders are used everywhere, more info mainly in [PersonForm tutorial](http://bootstrap-5-form-renderer.cz/person/form/grids-and-options#designer)
 
 ## Tutorials
 
-- Above-mentioned [simple LoginForm](http://jan-dvorak.cz/login/form/base-form)
-- [Chapter 2.4 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/grids-and-options#designer) introduces `Designer` and then is used in whole rest tutorial
-- [Chapter 8 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/predefined-options) describes how to use `Designer` to predefine [Options](Options) for [HtmlFactory](HtmlFactory)
-- [Chapter 9 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/inserting-html) describes how to use `Designer` to define [pseudo-element](Pseudo-element%20Options)
+- Above-mentioned [simple LoginForm](http://bootstrap-5-form-renderer.cz/login/form/base-form)
+- [Chapter 2.4 of PersonFrom tutorial](http://bootstrap-5-form-renderer.cz/person/form/grids-and-options#designer) introduces `Designer` and then is used in whole rest tutorial
+- [Chapter 8 of PersonFrom tutorial](http://bootstrap-5-form-renderer.cz/person/form/predefined-options) describes how to use `Designer` to predefine [Options](Options) for [HtmlFactory](HtmlFactory)
+- [Chapter 9 of PersonFrom tutorial](http://bootstrap-5-form-renderer.cz/person/form/inserting-html) describes how to use `Designer` to define [pseudo-element](Pseudo-element%20Options)

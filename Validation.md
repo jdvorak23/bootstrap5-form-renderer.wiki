@@ -49,7 +49,7 @@ containing feedback, having class `invalid-feedback` or `valid-feedback`. Then i
 There is [example with radios in Bootstrap 5 documentation](https://getbootstrap.com/docs/5.2/forms/validation/#supported-elements). 
 Two radios, each with its own parent `<div class="form-check">`. Validation feedback is simply inserted to the second one. 
 It works in this case, but... What if you want to use [inline radios](https://getbootstrap.com/docs/5.2/forms/checks-radios/#inline)? 
-This layout wouldn't work. There are more examples, one is described in tutorial - [input group validation problem](http://jan-dvorak.cz/person/form/input-group-basics#input-group-validation-problem).
+This layout wouldn't work. There are more examples, one is described in tutorial - [input group validation problem](http://bootstrap-5-form-renderer.cz/person/form/input-group-basics#input-group-validation-problem).
 
 **Bootstrap5FormRenderer** creates sometime more complex layouts for rendering controls. One of main reasons of this are 
 validation messages. The solution of previous problem is quite easy - we just need to propagate `is-invalid` or `is-valid` 
@@ -114,4 +114,4 @@ There are no options connected, because this is per-form setup, you can change w
 
 ## Tutorial
 
-[Chapter 7 of PersonForm tutorial](http://jan-dvorak.cz/person/form/validation) is about validation.
+[Chapter 7 of PersonForm tutorial](http://bootstrap-5-form-renderer.cz/person/form/validation) is about validation.

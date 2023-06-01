@@ -49,5 +49,5 @@ If you provide `Options`, it's treated as **default options** - if you set **sam
 you rewrite this default one.
 
 ### Tutorial
-- [Chapter 8 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/predefined-options) describes how to use [HtmlFactory](HtmlFactory) to predefine [Options](Options) or use own [Wrappers](Wrappers)
-- [Chapter 9 of PersonFrom tutorial](http://jan-dvorak.cz/person/form/inserting-html) describes how to use [HtmlFactory](HtmlFactory) for inserting own HTML
+- [Chapter 8 of PersonFrom tutorial](http://bootstrap-5-form-renderer.cz/person/form/predefined-options) describes how to use [HtmlFactory](HtmlFactory) to predefine [Options](Options) or use own [Wrappers](Wrappers)
+- [Chapter 9 of PersonFrom tutorial](http://bootstrap-5-form-renderer.cz/person/form/inserting-html) describes how to use [HtmlFactory](HtmlFactory) for inserting own HTML

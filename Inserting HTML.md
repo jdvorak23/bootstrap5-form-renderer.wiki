@@ -26,6 +26,6 @@ Pseudo-element is represented by instance of [HtmlFactory](HtmlFactory).
 
 ### Tutorial
 
-[Chapter 9. of PersonForm tutorial](http://jan-dvorak.cz/person/form/inserting-html) is about inserting own HTML.
+[Chapter 9. of PersonForm tutorial](http://bootstrap-5-form-renderer.cz/person/form/inserting-html) is about inserting own HTML.
 
 

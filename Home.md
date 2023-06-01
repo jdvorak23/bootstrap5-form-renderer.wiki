@@ -24,7 +24,7 @@ You don't need to remember options, there are [builders](Builders) provided to q
 Bootstrap5FormRenderer is intended to work as it is, without need of custom **css** or **javascript**. This 
 intention wasn't fulfilled 100% correctly. In two cases, there is lack of necessary classes in 
 Bootstrap 5 - they are replaced by **styles**, but for production they should be defined with 
-[css classes](css). Also for one feature - [responsive input group](http://jan-dvorak.cz/person/form/responsive-input-group) - 
+[css classes](css). Also for one feature - [responsive input group](http://bootstrap-5-form-renderer.cz/person/form/responsive-input-group) - 
 there is a need of [custom javascript](https://github.com/jdvorak23/bootstrap5-form-renderer-web/blob/main/www/js/renderer.js), as the intended behaviour is (I think) impossible to reach with **css**. 
 Other javascript is needed if you want to use [client validation](Validation). 
 
@@ -44,7 +44,7 @@ There are five levels of how everything could be set:
 ## Quick start
 
 Easiest way to start is with tutorial. To start produce simple, but nice forms, you need to read only 
-[first three chapters of base tutorial](http://jan-dvorak.cz/person/form/factory) and then [setup javascript for 
+[first three chapters of base tutorial](http://bootstrap-5-form-renderer.cz/person/form/factory) and then [setup javascript for 
 client side validation](https://github.com/jdvorak23/bootstrap5-form-renderer/wiki/Validation#quick-setup)
 
 ### Note
